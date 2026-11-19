@@ -1,59 +1,36 @@
-package adventure.entity;
+package adventure.Characters;
 
-public class Wizard extends Enemy {
+import adventure.world.Location;
 
-    // Points de mana du sorcier
-    private int mana;
+public class Enemy extends GameCharacter {
 
-    // Dégâts de l'attaque magique
-    private int magicDamage;
+    // Damage dealt by the enemy
+    private final int attackDamage;
 
-    // Coût en mana d'une attaque magique
-    private int manaCost;
-
-    // Constructeur du sorcier
-    public Wizard(String name, int health, int attackDamage,
-                  int mana, int magicDamage, int manaCost) {
-
-        super(name, health, attackDamage);
-
-        this.mana = Math.max(0, mana);
-        this.magicDamage = Math.max(0, magicDamage);
-        this.manaCost = Math.max(1, manaCost);
-    }
-
-    // Retourne les points de mana actuels
-    public int getMana() {
-        return mana;
-    }
-
-    // Vérifie si le sorcier peut lancer une attaque magique
-    public boolean canCastSpell() {
-        return isAlive() && mana >= manaCost;
-    }
-
-    // Permet au sorcier de lancer une attaque magique
-    public boolean castSpell(GameCharacter target) {
-        if (target == null || !target.isAlive() || !canCastSpell()) {
-            return false;
+    // Enemy constructor
+    public Enemy(String name, int health, int attackDamage, Location startingLocation) {
+        super(name, health, startingLocation);
+        if (attackDamage < 0) {
+            attackDamage = 0;
         }
-
-        mana -= manaCost;
-        target.takeDamage(magicDamage);
-
-        return true;
+        this.attackDamage = attackDamage;
     }
 
-    // Restaure les points de mana
-    public void restoreMana(int amount) {
-        if (amount > 0) {
-            mana += amount;
+    // Get the enemy's damage
+    public int getAttackDamage() {
+        return attackDamage;
+    }
+
+    // Let the enemy attack a character
+    public void attack(GameCharacter target) {
+        if (target != null && isAlive() && target.isAlive()) {
+            target.takeDamage(attackDamage);
         }
     }
 
-    // Interaction spécifique au sorcier
+    // Enemy-specific interaction
     @Override
     public String interact() {
-        return getName() + " prepares a magical attack!";
+        return getName() + " blocks your way!";
     }
 }

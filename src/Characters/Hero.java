@@ -1,4 +1,3 @@
-
 package adventure.Characters;
 
 import adventure.item.Backpack;
@@ -19,17 +18,13 @@ public class Hero extends GameCharacter {
     // Spells learned by the hero
     private List<Spell> learnedSpells;
 
-    // Hero's current location
-    private Location currentLocation;
-
     // Create the hero with 100 HP and 50 MP
     public Hero(String name, Location startingLocation) {
-        super(name, 100);
+        super(name, 100, startingLocation);
 
         this.mana = 50;
         this.backpack = new Backpack(15);
         this.learnedSpells = new ArrayList<>();
-        this.currentLocation = startingLocation;
     }
 
     // Get the hero's current mana
@@ -40,18 +35,6 @@ public class Hero extends GameCharacter {
     // Get the hero's backpack
     public Backpack getBackpack() {
         return backpack;
-    }
-
-    // Get the hero's current location
-    public Location getCurrentLocation() {
-        return currentLocation;
-    }
-
-    // Move the hero to another location
-    public void setCurrentLocation(Location location) {
-        if (location != null) {
-            this.currentLocation = location;
-        }
     }
 
     // Use mana if there is enough available
