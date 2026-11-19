@@ -1,11 +1,13 @@
-package adventure.entity;
+package adventure.Characters;
+
+import adventure.world.Location;
 
 public class NPC extends GameCharacter {
 
-    private String dialogue;
+    private final String dialogue;
 
-    public NPC(String name, String dialogue) {
-        super(name, 100);
+    public NPC(String name, String dialogue, Location startingLocation) {
+        super(name, 100, startingLocation);
         this.dialogue = dialogue;
     }
 

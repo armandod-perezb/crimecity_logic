@@ -1,31 +1,62 @@
-package adventure.entity;
+package adventure.Characters;
 
-public class Enemy extends GameCharacter {
+import adventure.world.Location;
 
-    // Dégâts infligés par l'ennemi
-    private int attackDamage;
+public class Wizard extends Enemy {
 
-    // Constructeur de l'ennemi
-    public Enemy(String name, int health, int attackDamage) {
-        super(name, health);
-        this.attackDamage = Math.max(0, attackDamage);
+    // Wizard's mana points
+    private int mana;
+
+    // Damage dealt by the magic attack
+    private final int magicDamage;
+
+    // Mana cost of one magic attack (constant, fixed at creation)
+    private final int manaCost;
+
+    // Wizard constructor
+    public Wizard(String name, int health, int attackDamage,
+                  int mana, int magicDamage, int manaCost,
+                  Location startingLocation) {
+
+        super(name, health, attackDamage, startingLocation);
+
+        this.mana = Math.max(0, mana);
+        this.magicDamage = Math.max(0, magicDamage);
+        this.manaCost = Math.max(1, manaCost);
     }
 
-    // Retourne les dégâts de l'ennemi
-    public int getAttackDamage() {
-        return attackDamage;
+    // Get the current mana points
+    public int getMana() {
+        return mana;
     }
 
-    // Permet à l'ennemi d'attaquer un personnage
-    public void attack(GameCharacter target) {
-        if (target != null && isAlive() && target.isAlive()) {
-            target.takeDamage(attackDamage);
+    // Check whether the wizard can cast a magic attack
+    public boolean canCastSpell() {
+        return isAlive() && mana >= manaCost;
+    }
+
+    // Let the wizard cast a magic attack
+    public boolean castSpell(GameCharacter target) {
+        if (target == null || !target.isAlive() || !canCastSpell()) {
+            return false;
+        }
+
+        mana -= manaCost;
+        target.takeDamage(magicDamage);
+
+        return true;
+    }
+
+    // Restore mana points
+    public void restoreMana(int amount) {
+        if (amount > 0) {
+            mana += amount;
         }
     }
 
-    // Interaction spécifique à un ennemi
+    // Wizard-specific interaction
     @Override
     public String interact() {
-        return getName() + " blocks your way!";
+        return getName() + " prepares a magical attack!";
     }
 }
