@@ -1,3 +1,4 @@
+
 package adventure.Characters;
 
 import adventure.item.Backpack;
@@ -9,48 +10,51 @@ import java.util.List;
 
 public class Hero extends GameCharacter {
 
-    // Attributs spécifiques au héros
+    // Hero's mana points
     private int mana;
+
+    // Hero's backpack
     private Backpack backpack;
+
+    // Spells learned by the hero
     private List<Spell> learnedSpells;
+
+    // Hero's current location
     private Location currentLocation;
 
-    // Nombre maximum d'objets dans le sac
-    private static final int MAX_ITEMS = 5;
-
-    // Constructeur du héros
+    // Create the hero with 100 HP and 50 MP
     public Hero(String name, Location startingLocation) {
         super(name, 100);
 
         this.mana = 50;
-        this.backpack = new Backpack(MAX_ITEMS);
+        this.backpack = new Backpack(15);
         this.learnedSpells = new ArrayList<>();
         this.currentLocation = startingLocation;
     }
 
-    // Retourne les points de mana actuels
+    // Get the hero's current mana
     public int getMana() {
         return mana;
     }
 
-    // Retourne le sac à dos du héros
+    // Get the hero's backpack
     public Backpack getBackpack() {
         return backpack;
     }
 
-    // Retourne la position actuelle du héros
+    // Get the hero's current location
     public Location getCurrentLocation() {
         return currentLocation;
     }
 
-    // Déplace le héros vers une nouvelle position
+    // Move the hero to another location
     public void setCurrentLocation(Location location) {
         if (location != null) {
             this.currentLocation = location;
         }
     }
 
-    // Vérifie et consomme les points de mana
+    // Use mana if there is enough available
     public boolean useMana(int amount) {
         if (amount < 0 || mana < amount) {
             return false;
@@ -60,27 +64,28 @@ public class Hero extends GameCharacter {
         return true;
     }
 
-    // Restaure les points de mana sans dépasser 50
+    // Restore mana without going over 50
     public void restoreMana(int amount) {
         if (amount > 0) {
             mana = Math.min(50, mana + amount);
         }
     }
 
-    // Permet au héros d'apprendre un nouveau sort
+    // Learn a new spell
     public void learnSpell(Spell spell) {
         if (spell != null && !learnedSpells.contains(spell)) {
             learnedSpells.add(spell);
         }
     }
 
-    // Retourne la liste des sorts appris
+    // Get the spells the hero has learned
     public List<Spell> getLearnedSpells() {
         return List.copyOf(learnedSpells);
     }
 
-    // Interaction spécifique au héros
+    // Define how the hero interacts
     @Override
     public String interact() {
         return "The hero is ready to continue the mission.";
     }
+}
