@@ -19,11 +19,22 @@ public class Location {
     // directly, use GameCharacter.setCurrentLocation instead.
     private final List<GameCharacter> characters;
     private String description;
-    private Map<String, Exit> exits;
-    private List<Item> items;
+
+    // Exits indexed by direction/name (e.g. "bar", "north")
+    private final Map<String, Exit> exits;
+
+    // Items lying on the floor of this location
+    private final List<Item> items;
 
     public Location(String name) {
+        this(name, "");
+    }
+
+    public Location(String name, String description) {
         this.name = name;
+        this.description = description == null ? "" : description;
+        this.exits = new HashMap<>();
+        this.items = new ArrayList<>();
         this.characters = new ArrayList<>();
     }
 
@@ -37,6 +48,80 @@ public class Location {
         return List.copyOf(characters);
     }
 
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description == null ? "" : description;
+    }
+
+    // ---------- Exits ----------
+
+    public void addExit(String direction, Exit exit) {
+        if (direction != null && exit != null) {
+            exits.put(direction.toLowerCase(), exit);
+        }
+    }
+
+    // Returns the exit for that direction, or null if there is none
+    public Exit getExit(String direction) {
+        if (direction == null) {
+            return null;
+        }
+        return exits.get(direction.toLowerCase());
+    }
+
+    // Read-only view of all exits
+    public Map<String, Exit> getExits() {
+        return Map.copyOf(exits);
+    }
+
+    // ---------- Items ----------
+
+    public void addItem(Item item) {
+        if (item != null && !items.contains(item)) {
+            items.add(item);
+        }
+    }
+
+    public boolean removeItem(Item item) {
+        return items.remove(item);
+    }
+
+    // Read-only copy of the items on the floor
+    public List<Item> getItems() {
+        return List.copyOf(items);
+    }
+
+    // Finds an item by name (case-insensitive), or null
+    public Item findItem(String itemName) {
+        if (itemName == null) {
+            return null;
+        }
+        for (Item item : items) {
+            if (item.getName().equalsIgnoreCase(itemName)) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    // ---------- Characters ----------
+
+    // Finds a character by name (case-insensitive), or null
+    public GameCharacter findCharacter(String characterName) {
+        if (characterName == null) {
+            return null;
+        }
+        for (GameCharacter character : characters) {
+            if (character.getName().equalsIgnoreCase(characterName)) {
+                return character;
+            }
+        }
+        return null;
+    }
+
     // Register a character in this location (called by GameCharacter only)
     public void addCharacter(GameCharacter character) {
         if (character != null && !characters.contains(character)) {
@@ -47,5 +132,40 @@ public class Location {
     // Unregister a character from this location (called by GameCharacter only)
     public void removeCharacter(GameCharacter character) {
         characters.remove(character);
+    }
+
+    // Full text shown by the LOOK command
+    public String getFullDescription() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("== ").append(name).append(" ==\n");
+        if (!description.isEmpty()) {
+            sb.append(description).append("\n");
+        }
+
+        if (!items.isEmpty()) {
+            sb.append("Items: ");
+            for (int i = 0; i < items.size(); i++) {
+                sb.append(i > 0 ? ", " : "").append(items.get(i).getName());
+            }
+            sb.append("\n");
+        }
+
+        if (!characters.isEmpty()) {
+            sb.append("Characters: ");
+            for (int i = 0; i < characters.size(); i++) {
+                sb.append(i > 0 ? ", " : "").append(characters.get(i).getName());
+            }
+            sb.append("\n");
+        }
+
+        if (!exits.isEmpty()) {
+            sb.append("Exits: ").append(String.join(", ", exits.keySet())).append("\n");
+        }
+        return sb.toString();
+    }
+
+    @Override
+    public String toString() {
+        return name;
     }
 }
