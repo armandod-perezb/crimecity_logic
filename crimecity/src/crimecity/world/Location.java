@@ -1,9 +1,13 @@
 package crimecity.world;
 
 import crimecity.characters.GameCharacter;
+import crimecity.world.exit.Exit;
+import crimecity.item.Item;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Location {
 
@@ -14,6 +18,9 @@ public class Location {
     // Kept in sync by GameCharacter: do not call addCharacter/removeCharacter
     // directly, use GameCharacter.setCurrentLocation instead.
     private final List<GameCharacter> characters;
+    private String description;
+    private Map<String, Exit> exits;
+    private List<Item> items;
 
     public Location(String name) {
         this.name = name;
