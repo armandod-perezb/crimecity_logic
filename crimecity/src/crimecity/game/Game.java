@@ -1,0 +1,104 @@
+package crimecity.game;
+
+import crimecity.characters.Hero;
+import crimecity.command.CommandManager;
+import crimecity.command.QuitCommand;
+import crimecity.command.TakeCommand;
+import crimecity.command.UseCommand;
+import crimecity.world.World;
+
+import java.util.Scanner;
+
+public class Game {
+
+    private World world;
+    private Hero hero;
+    private CommandManager commandManager;
+    private GameState state;
+    private int remainingTime;
+
+    public Game() {
+        this.world = new World();
+        this.hero = new Hero("Agent", this.world.getStart());
+
+        this.commandManager = new CommandManager();
+        this.commandManager.register("TAKE", new TakeCommand());
+        this.commandManager.register("USE", new UseCommand());
+        this.commandManager.register("QUIT", new QuitCommand());
+
+        this.state = GameState.RUNNING;
+        this.remainingTime = 360;
+    }
+
+    // Stops the game (used by QuitCommand)
+    public void quit() {
+        this.state = GameState.QUIT;
+    }
+
+    // Ends the game with a victory (called when the sister is rescued)
+    public void win() {
+        System.out.println("You rescued your sister!");
+        this.state = GameState.WON;
+    }
+
+    public Hero getHero() {
+        return this.hero;
+    }
+
+    public World getWorld() {
+        return this.world;
+    }
+
+    public CommandManager getCommandManager() {
+        return this.commandManager;
+    }
+
+    // Makes time pass (in minutes)
+    public void advanceTime(int minutes) {
+        this.remainingTime = this.remainingTime - minutes;
+        if (this.remainingTime < 0) {
+            this.remainingTime = 0;
+        }
+    }
+
+    // True when there is no time left
+    public boolean isSunrise() {
+        return this.remainingTime == 0;
+    }
+
+    // Main game loop: reads the player's commands until the game ends
+    public void start() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Your sister has been kidnapped. Find her before sunrise!");
+        System.out.println(this.hero.getCurrentLocation().getFullDescription());
+
+        while (this.state == GameState.RUNNING) {
+            System.out.print("> ");
+            String input = scanner.nextLine();
+
+            String result = this.commandManager.execute(input, this);
+            System.out.println(result);
+
+            checkGameState();
+        }
+
+        System.out.println("End of the game.");
+        scanner.close();
+    }
+
+    // Checks after each command if the game is lost
+    private void checkGameState() {
+        if (this.state != GameState.RUNNING) {
+            return;
+        }
+        if (!this.hero.isAlive()) {
+            System.out.println("You have no health left...");
+            this.state = GameState.LOST;
+        }
+        if (isSunrise()) {
+            System.out.println("The sun is rising... The trafficker has left with your sister.");
+            this.state = GameState.LOST;
+        }
+    }
+}

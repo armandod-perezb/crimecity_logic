@@ -12,4 +12,9 @@ public abstract class Command {
     public String getDescription() {
         return "";
     }
+
+    // Time (in minutes) used by this command in the game
+    public int getTime() {
+        return 0;
+    }
 }

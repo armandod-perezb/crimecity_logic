@@ -59,6 +59,7 @@ public class CommandManager {
         if (command == null) {
             return "Unknown command. Type HELP to see the commands.";
         }
+        game.advanceTime(command.getTime());
         return command.execute(game, args);
     }
 
