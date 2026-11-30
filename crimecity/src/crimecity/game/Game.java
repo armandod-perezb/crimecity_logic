@@ -97,7 +97,7 @@ public class Game {
             this.state = GameState.LOST;
         }
         if (isSunrise()) {
-            System.out.println("The sun is rising... The trafficker has left with your sister.");
+            System.out.println("The sun is rising... The sorcerer has left with your sister.");
             this.state = GameState.LOST;
         }
     }
