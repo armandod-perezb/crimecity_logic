@@ -5,8 +5,8 @@ import crimecity.game.Game;
 
 public abstract class Spell {
 
-    private String name;
-    private int manaCost;
+    private final String name;
+    private final int manaCost;
 
     public Spell(String name, int manaCost) {
         this.name = name;
@@ -23,5 +23,4 @@ public abstract class Spell {
 
     // The effect of the spell: each spell does it in its own way
     public abstract String cast(Game game, GameCharacter target);
-
 }

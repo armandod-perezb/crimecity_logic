@@ -5,11 +5,11 @@ import crimecity.game.Game;
 
 public class AttackSpell extends Spell {
 
-    private int damage;
+    private static final int MANA_COST = 10;
+    private static final int DAMAGE = 25;
 
     public AttackSpell() {
-        super("Attack", 10);
-        this.damage = 25;
+        super("Attack", MANA_COST);
     }
 
     @Override
@@ -17,8 +17,8 @@ public class AttackSpell extends Spell {
         if (target == null) {
             return "There is no one to attack.";
         }
-        target.takeDamage(this.damage);
+        target.takeDamage(DAMAGE);
         return "You cast " + getName() + " on " + target.getName()
-                + ". It loses " + this.damage + " health points.";
+                + ". It loses " + DAMAGE + " health points.";
     }
 }

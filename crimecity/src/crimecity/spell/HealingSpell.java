@@ -5,11 +5,11 @@ import crimecity.game.Game;
 
 public class HealingSpell extends Spell {
 
-    private int amount;
+    private static final int MANA_COST = 15;
+    private static final int HEAL_AMOUNT = 30;
 
     public HealingSpell() {
-        super("Healing", 15);
-        this.amount = 30;
+        super("Healing", MANA_COST);
     }
 
     @Override
@@ -17,8 +17,8 @@ public class HealingSpell extends Spell {
         if (target == null) {
             return "There is no one to heal.";
         }
-        target.heal(this.amount);
+        target.heal(HEAL_AMOUNT);
         return "You cast " + getName() + ". " + target.getName()
-                + " recovers " + this.amount + " health points.";
+                + " recovers " + HEAL_AMOUNT + " health points.";
     }
 }
