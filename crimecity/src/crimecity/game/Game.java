@@ -69,7 +69,8 @@ public class Game {
     // Main game loop: reads the player's commands until the game ends
     public void start() {
         Scanner scanner = new Scanner(System.in);
-
+        
+        System.out.println("The phone rings in the middle of the night...");
         System.out.println("Your sister has been kidnapped. Find her before sunrise!");
         System.out.println(this.hero.getCurrentLocation().getFullDescription());
 
