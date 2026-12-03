@@ -2,7 +2,7 @@ package crimecity.command;
 
 import crimecity.game.Game;
 
-public class QuitCommand extends Command {
+public class QuitCommand implements Command {
 
     @Override
     public String execute(Game game, String[] args) {
