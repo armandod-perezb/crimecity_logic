@@ -62,15 +62,10 @@ public class UseCommand implements Command {
             return "You learned a new spell!";
         }
 
-       // Keys are used to unlock doors
+        // Keys are not used by hand: LockedExit looks for them in the backpack
         if (item instanceof Key) {
-
-        // TODO: Add the method in LockedExit to check the key
-        // and unlock the door. This part will be done by
-        // the teammate working on the world/exit package.
-
-        return "Specify which door you want to unlock.";
-}
+            return "You don't need to use the key. Keep it in your backpack to open its door.";
+        }
 
         return "You cannot use this item right now.";
     }
