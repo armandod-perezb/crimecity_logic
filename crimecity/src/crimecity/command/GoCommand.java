@@ -1,18 +1,17 @@
 package crimecity.command;
 
 import crimecity.game.Game;
-import crimecity.world.World;
 import crimecity.world.Location;
 import crimecity.world.exit.CodeExit;
 import crimecity.world.exit.Exit;
 import crimecity.world.exit.LockedExit;
-import crimecity.characters.*;
+import crimecity.characters.Hero;
 
 public class GoCommand implements Command{
     @Override
     public String execute(Game game, String[] args) {
-        if(args == null || args.length == 0){
-            return "Not location specified";
+        if(args.length == 0){
+            return game.fail("No direction specified.");
         }
         String directionName = args[0].toLowerCase();
         Hero hero = game.getHero();
@@ -20,7 +19,12 @@ public class GoCommand implements Command{
         // we look for the exit in the current location
         Exit exit = hero.getCurrentLocation().getExit(directionName);
         if(exit == null){
-            return "There is no exit called" + directionName + "here.";
+            return game.fail("There is no exit called " + directionName + " here.");
+        }
+
+        // With a living enemy here, the hero can only go back
+        if(hero.getCurrentLocation().hasLivingEnemy() && exit.getTarget() != hero.getPreviousLocation()){
+            return game.fail("An enemy blocks the way. Defeat it or go back.");
         }
 
         // optional code
@@ -30,18 +34,18 @@ public class GoCommand implements Command{
         }
 
         //Each type of exit decides if the hero can go through
-        if(!exit.canUse(hero, directionName)){
+        if(!exit.canUse(hero, code)){
             if(exit instanceof LockedExit){
-                return "It is locked. You need the right key.";
+                return game.fail("It is locked. You need the right key.");
             }
             if(exit instanceof CodeExit){
                 if(code == null){
-                    return "You need to enter a code";
+                    return game.fail("You need to enter a code");
                 }else{
-                    return "Wrong code";
+                    return game.fail("Wrong code");
                 }
             }
-            return "You cannot go that way";
+            return game.fail("You cannot go that way");
         }
 
         //Move the hero and show the new location

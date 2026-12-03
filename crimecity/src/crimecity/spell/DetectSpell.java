@@ -25,7 +25,7 @@ public class DetectSpell extends Spell {
         boolean found = false;
 
         for (GameCharacter character : characters) {
-            if (character != hero) {
+            if (character != hero && character.isAlive()) {
                 s = s + character.getName() + " ";
                 found = true;
             }

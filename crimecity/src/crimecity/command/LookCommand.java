@@ -13,7 +13,7 @@ public class LookCommand implements Command{
         Location location = hero.getCurrentLocation();
 
         // with just LOOK: describe the current location
-        if(args == null || args.length == 0){
+        if(args.length == 0){
             return location.getFullDescription();
         }
 
@@ -37,7 +37,7 @@ public class LookCommand implements Command{
             return character.getName() + " (Health: " + character.getHealth() + ")";
         }
 
-        return "You see no " + target + " here.";
+        return game.fail("You see no " + target + " here.");
     }
 
     @Override

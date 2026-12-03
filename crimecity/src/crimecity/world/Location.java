@@ -1,5 +1,6 @@
 package crimecity.world;
 
+import crimecity.characters.Enemy;
 import crimecity.characters.GameCharacter;
 import crimecity.characters.Hero;
 import crimecity.world.exit.Exit;
@@ -123,6 +124,16 @@ public class Location {
         return null;
     }
 
+    // True if at least one enemy here is still alive
+    public boolean hasLivingEnemy() {
+        for (GameCharacter character : characters) {
+            if (character instanceof Enemy && character.isAlive()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Register a character in this location (called by GameCharacter only)
     public void addCharacter(GameCharacter character) {
         if (character != null && !characters.contains(character)) {
@@ -153,7 +164,7 @@ public class Location {
         // The hero is not listed: the player does not need to see themselves
         List<String> names = new ArrayList<>();
         for (GameCharacter character : characters) {
-            if (!(character instanceof Hero)) {
+            if (!(character instanceof Hero) && character.isAlive()) {
                 names.add(character.getName());
             }
         }

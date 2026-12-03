@@ -3,7 +3,6 @@ package crimecity.command;
 import crimecity.characters.Enemy;
 import crimecity.characters.GameCharacter;
 import crimecity.characters.Hero;
-import crimecity.characters.Wizard;
 import crimecity.game.Game;
 import crimecity.spell.AttackSpell;
 import crimecity.spell.DetectSpell;
@@ -25,14 +24,14 @@ public class AttackCommand implements Command {
         String targetName = joinWords(args, 0, withPosition);
 
         if (targetName.isEmpty()) {
-            return "Please specify who to attack: ATTACK <enemy> [WITH <spell>]";
+            return game.fail("Please specify who to attack: ATTACK <enemy> [WITH <spell>]");
         }
 
         Hero hero = game.getHero();
         Enemy enemy = findEnemy(hero, targetName);
 
         if (enemy == null) {
-            return "There is no enemy called " + targetName + " to attack here.";
+            return game.fail("There is no enemy called " + targetName + " to attack here.");
         }
 
         // No WITH in the command: basic attack
@@ -43,7 +42,7 @@ public class AttackCommand implements Command {
         String spellName = joinWords(args, withPosition + 1, args.length);
 
         if (spellName.isEmpty()) {
-            return "Please specify a spell after WITH.";
+            return game.fail("Please specify a spell after WITH.");
         }
 
         return spellAttack(game, hero, enemy, spellName);
@@ -69,17 +68,17 @@ public class AttackCommand implements Command {
 
     // The hero must know the spell and have enough mana
     private String spellAttack(Game game, Hero hero, Enemy enemy, String spellName) {
-        Spell spell = findSpell(hero, spellName);
+        Spell spell = hero.findSpell(spellName);
 
         if (spell == null) {
-            return "You don't know the spell " + spellName + ".";
+            return game.fail("You don't know the spell " + spellName + ".");
         }
         // StunSpell always stuns the player, so only enemies can use it
         if (spell instanceof StunSpell) {
-            return "Only your enemies can use " + spell.getName() + ".";
+            return game.fail("Only your enemies can use " + spell.getName() + ".");
         }
         if (!hero.useMana(spell.getManaCost())) {
-            return "You don't have enough mana.";
+            return game.fail("You don't have enough mana.");
         }
 
         // Healing is cast on the hero, the other spells on the enemy
@@ -106,34 +105,23 @@ public class AttackCommand implements Command {
 
         Spell spell = enemy.getSpell();
 
+        // An enemy can use its spell only once
+        enemy.setSpell(null);
+
         if (spell instanceof AttackSpell) {
             // The text returned by cast is written for the hero, so it is not shown
             spell.cast(game, hero);
-            // The enemy can use this spell only once
-            enemy.setSpell(null);
             message = message + "\n" + enemy.getName() + " casts " + spell.getName() + " on you!";
         } else {
             if (spell instanceof StunSpell) {
                 message = message + "\n" + spell.cast(game, hero);
             }
-            counterAttack(enemy, hero);
+            enemy.attack(hero);
             message = message + "\n" + enemy.getName() + " strikes back!";
         }
 
         return message + " Your health: " + hero.getHealth();
     }
-
-    // A wizard uses magic while it has enough mana
-    private void counterAttack(Enemy enemy, Hero hero) {
-        if (enemy instanceof Wizard) {
-            Wizard wizard = (Wizard) enemy;
-            if (wizard.castSpell(hero)) {
-                return;
-            }
-        }
-        enemy.attack(hero);
-    }
-
 
     // Position of the word WITH, or args.length if there is none
     private int findWith(String[] args) {
@@ -159,16 +147,6 @@ public class AttackCommand implements Command {
         GameCharacter character = hero.getCurrentLocation().findCharacter(name);
         if (character instanceof Enemy && character.isAlive()) {
             return (Enemy) character;
-        }
-        return null;
-    }
-
-    // A spell learned by the hero, or null
-    private Spell findSpell(Hero hero, String name) {
-        for (Spell spell : hero.getLearnedSpells()) {
-            if (spell.getName().equalsIgnoreCase(name)) {
-                return spell;
-            }
         }
         return null;
     }
