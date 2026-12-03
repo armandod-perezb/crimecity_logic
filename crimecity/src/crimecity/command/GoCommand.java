@@ -11,7 +11,7 @@ import crimecity.characters.*;
 public class GoCommand implements Command{
     @Override
     public String execute(Game game, String[] args) {
-        if(args == null){
+        if(args == null || args.length == 0){
             return "Not location specified";
         }
         String directionName = args[0].toLowerCase();
