@@ -1,5 +1,6 @@
 package crimecity.spell;
 
+import crimecity.command.CommandManager;
 import crimecity.characters.GameCharacter;
 import crimecity.game.Game;
 
