@@ -4,6 +4,7 @@ import crimecity.characters.Hero;
 import crimecity.command.CommandManager;
 import crimecity.command.GoCommand;
 import crimecity.command.HelpCommand;
+import crimecity.command.LookCommand;
 import crimecity.command.QuitCommand;
 import crimecity.command.TakeCommand;
 import crimecity.command.UseCommand;
@@ -29,6 +30,7 @@ public class Game {
         this.commandManager.register("QUIT", new QuitCommand());
         this.commandManager.register("GO", new GoCommand());
         this.commandManager.register("HELP", new HelpCommand());
+        this.commandManager.register("LOOK", new LookCommand());
 
         this.state = GameState.RUNNING;
         this.remainingTime = 360;

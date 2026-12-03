@@ -1,6 +1,7 @@
 package crimecity.world;
 
 import crimecity.characters.GameCharacter;
+import crimecity.characters.Hero;
 import crimecity.world.exit.Exit;
 import crimecity.item.Item;
 
@@ -136,32 +137,34 @@ public class Location {
 
     // Full text shown by the LOOK command
     public String getFullDescription() {
-        StringBuilder sb = new StringBuilder();
-        sb.append("== ").append(name).append(" ==\n");
+        String text = "== " + name + " ==\n";
         if (!description.isEmpty()) {
-            sb.append(description).append("\n");
+            text = text + description + "\n";
         }
 
         if (!items.isEmpty()) {
-            sb.append("Items: ");
-            for (int i = 0; i < items.size(); i++) {
-                sb.append(i > 0 ? ", " : "").append(items.get(i).getName());
+            List<String> itemNames = new ArrayList<>();
+            for (Item item : items) {
+                itemNames.add(item.getName());
             }
-            sb.append("\n");
+            text = text + "Items: " + String.join(", ", itemNames) + "\n";
         }
 
-        if (!characters.isEmpty()) {
-            sb.append("Characters: ");
-            for (int i = 0; i < characters.size(); i++) {
-                sb.append(i > 0 ? ", " : "").append(characters.get(i).getName());
+        // The hero is not listed: the player does not need to see themselves
+        List<String> names = new ArrayList<>();
+        for (GameCharacter character : characters) {
+            if (!(character instanceof Hero)) {
+                names.add(character.getName());
             }
-            sb.append("\n");
+        }
+        if (!names.isEmpty()) {
+            text = text + "Characters: " + String.join(", ", names) + "\n";
         }
 
         if (!exits.isEmpty()) {
-            sb.append("Exits: ").append(String.join(", ", exits.keySet())).append("\n");
+            text = text + "Exits: " + String.join(", ", exits.keySet()) + "\n";
         }
-        return sb.toString();
+        return text;
     }
 
     @Override
