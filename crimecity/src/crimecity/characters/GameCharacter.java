@@ -60,7 +60,7 @@ public abstract class GameCharacter {
     public abstract String interact();
 
     // Give back health points, without going over the maximum
-    public void heal(int amount) {
+    public void restoreHealth(int amount) {
         health = health + amount;
         if (health > maxHealth) {
             health = maxHealth;

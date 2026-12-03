@@ -17,7 +17,7 @@ public class HealingSpell extends Spell {
         if (target == null) {
             return "There is no one to heal.";
         }
-        target.heal(HEAL_AMOUNT);
+        target.restoreHealth(HEAL_AMOUNT);
         return "You cast " + getName() + ". " + target.getName()
                 + " recovers " + HEAL_AMOUNT + " health points.";
     }
