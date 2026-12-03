@@ -37,21 +37,13 @@ public class TakeCommand implements Command {
             return "There is no item called " + itemName + " here.";
         }
 
-        // Check if the backpack has enough space
-        if (!backpack.canAddItem(item)) {
+        // addItem returns false if there is not enough space
+        if (!backpack.addItem(item)) {
             return "There is not enough space in your backpack.";
         }
 
-        // Add the item to the backpack
-        if (!backpack.addItem(item)) {
-            return "Could not pick up the item.";
-        }
-
         // Remove the item from the location
-        if (!location.removeItem(item)) {
-            backpack.removeItem(item);
-            return "Could not pick up the item.";
-        }
+        location.removeItem(item);
 
         return "You picked up " + item.getName() + ".";
     }

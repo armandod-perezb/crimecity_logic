@@ -1,6 +1,7 @@
 package crimecity.game;
 
 import crimecity.characters.Hero;
+import crimecity.command.AttackCommand;
 import crimecity.command.CommandManager;
 import crimecity.command.GoCommand;
 import crimecity.command.HelpCommand;
@@ -27,6 +28,7 @@ public class Game {
         this.commandManager = new CommandManager();
         this.commandManager.register("TAKE", new TakeCommand());
         this.commandManager.register("USE", new UseCommand());
+        this.commandManager.register("ATTACK", new AttackCommand());
         this.commandManager.register("QUIT", new QuitCommand());
         this.commandManager.register("GO", new GoCommand());
         this.commandManager.register("HELP", new HelpCommand());

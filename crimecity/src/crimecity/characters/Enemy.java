@@ -18,7 +18,6 @@ public class Enemy extends GameCharacter {
             attackDamage = 0;
         }
         this.attackDamage = attackDamage;
-        this.spell = null;
     }
 
     // Get the enemy's damage
