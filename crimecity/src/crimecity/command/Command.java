@@ -2,19 +2,19 @@ package crimecity.command;
 
 import crimecity.game.Game;
 
-public abstract class Command {
+public interface Command {
 
     // Run a command with the game and its arguments
-    public abstract String execute(Game game, String[] args);
+    public String execute(Game game, String[] args);
 
     // Short description shown by HELP.
     // Each command can override it; by default there is no description.
-    public String getDescription() {
+    public default String getDescription() {
         return "";
     }
 
     // Time (in minutes) used by this command in the game
-    public int getTime() {
+    public default int getTime() {
         return 0;
     }
 }

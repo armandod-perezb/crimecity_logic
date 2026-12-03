@@ -7,7 +7,7 @@ import crimecity.item.Backpack;
 import crimecity.item.Item;
 import crimecity.world.Location;
 
-public class TakeCommand extends Command {
+public class TakeCommand implements Command {
 
     // Pick up an item from the current location
     @Override

@@ -9,7 +9,7 @@ import crimecity.item.Potion;
 import crimecity.item.Scroll;
 import crimecity.item.Key;
 
-public class UseCommand extends Command {
+public class UseCommand implements Command {
 
     // Use an item from the hero's backpack
     @Override
