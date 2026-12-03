@@ -7,6 +7,7 @@ import java.util.Objects;
 public abstract class GameCharacter {
 
     private final String name;
+    private final int maxHealth;
     private int health;
 
     // Location where the character currently is (never null)
@@ -14,6 +15,7 @@ public abstract class GameCharacter {
 
     public GameCharacter(String name, int health, Location startingLocation) {
         this.name = name;
+        this.maxHealth = health;
         this.health = health;
         this.currentLocation = Objects.requireNonNull(startingLocation,
                 "A character must start in a location");
@@ -56,4 +58,12 @@ public abstract class GameCharacter {
     }
 
     public abstract String interact();
+
+    // Give back health points, without going over the maximum
+    public void restoreHealth(int amount) {
+        health = health + amount;
+        if (health > maxHealth) {
+            health = maxHealth;
+        }
+    }
 }

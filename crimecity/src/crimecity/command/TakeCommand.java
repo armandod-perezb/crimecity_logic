@@ -2,7 +2,7 @@
 package crimecity.command;
 
 import crimecity.game.Game;
-import crimecity.Characters.Hero;
+import crimecity.characters.Hero;
 import crimecity.item.Backpack;
 import crimecity.item.Item;
 import crimecity.world.Location;
