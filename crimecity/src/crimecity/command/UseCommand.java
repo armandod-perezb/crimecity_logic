@@ -77,4 +77,9 @@ public class UseCommand implements Command {
     public String getDescription() {
         return "Use an item from your backpack: USE <item>";
     }
+
+    @Override
+    public int getTime() {
+        return 5;
+    }
 }

@@ -55,7 +55,7 @@ public class AttackCommand implements Command {
 
     @Override
     public int getTime() {
-        return 5;
+        return 10;
     }
 
    

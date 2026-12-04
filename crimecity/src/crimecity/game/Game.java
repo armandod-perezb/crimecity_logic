@@ -58,7 +58,12 @@ public class Game {
 
     // Ends the game with a victory (called when the sister is rescued)
     public void win() {
-        System.out.println("You rescued your sister!");
+        System.out.println();
+        System.out.println("The sorcerer falls to the ground. You untie your sister.");
+        System.out.println("Together, you run down the tower and out of the warehouse...");
+        System.out.println("WEE-OOO WEE-OOO! Police cars and ambulances arrive, lights flashing.");
+        System.out.println("Your colleagues arrest the sorcerer. Your sister is safe.");
+        System.out.println("You rescued your sister before sunrise. Well done!");
         this.state = GameState.WON;
     }
 
@@ -136,7 +141,7 @@ public class Game {
     // Main game loop: reads the player's commands until the game ends
     public void start() {
         Scanner scanner = new Scanner(System.in);
-        
+
         System.out.println("The phone rings in the middle of the night...");
         System.out.println("Your sister has been kidnapped. Find her before sunrise!");
         System.out.println(this.hero.getCurrentLocation().getFullDescription());

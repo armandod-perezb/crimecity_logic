@@ -46,6 +46,6 @@ public class LookCommand implements Command{
     }
     @Override
     public int getTime(){
-        return 1;
+        return 2;
     }
 }
