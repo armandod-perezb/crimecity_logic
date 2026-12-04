@@ -69,4 +69,9 @@ public class UseCommand implements Command {
 
         return "You cannot use this item right now.";
     }
+
+    @Override
+    public int getTime() {
+        return 5;
+    }
 }

@@ -12,8 +12,5 @@ public class HelpCommand implements Command{
     public String getDescription(){
         return "See all available commands";
     }
-    @Override 
-    public int getTime(){
-        return 0;
-    }
+    
 }

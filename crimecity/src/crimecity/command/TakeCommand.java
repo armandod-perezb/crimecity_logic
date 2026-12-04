@@ -47,4 +47,9 @@ public class TakeCommand implements Command {
 
         return "You picked up " + item.getName() + ".";
     }
+
+    @Override
+    public int getTime() {
+        return 2;
+    }
 }

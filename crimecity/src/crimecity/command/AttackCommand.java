@@ -52,14 +52,7 @@ public class AttackCommand implements Command {
     @Override
     public String getDescription() {
         return "Attack an enemy: ATTACK <enemy> [WITH <spell>]";
-    }
-
-    @Override
-    public int getTime() {
-        return 5;
-    }
-
-   
+    } 
 
     private String basicAttack(Game game, Hero hero, Enemy enemy) {
         enemy.takeDamage(HERO_DAMAGE);
@@ -171,5 +164,10 @@ public class AttackCommand implements Command {
             }
         }
         return null;
+    }
+
+    @Override
+    public int getTime() {
+        return 10;
     }
 }
