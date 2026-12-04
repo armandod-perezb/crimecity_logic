@@ -52,4 +52,9 @@ public class TakeCommand implements Command {
     public String getDescription() {
         return "Pick up an item: TAKE <item>";
     }
+
+    @Override
+    public int getTime() {
+        return 2;
+    }
 }

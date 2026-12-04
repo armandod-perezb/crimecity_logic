@@ -64,6 +64,6 @@ public class GoCommand implements Command{
 
     @Override 
     public int getTime(){
-        return 5;
+        return 20;
     }
 }
