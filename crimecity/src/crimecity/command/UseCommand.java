@@ -15,11 +15,7 @@ public class UseCommand implements Command {
     @Override
     public String execute(Game game, String[] args) {
 
-        if (game == null || game.getHero() == null) {
-            return "No hero is available.";
-        }
-
-        if (args == null || args.length == 0) {
+        if (args.length == 0) {
             return "Please specify an item to use.";
         }
 
@@ -38,10 +34,17 @@ public class UseCommand implements Command {
         if (item instanceof Potion) {
             Potion potion = (Potion) item;
 
+            int before = hero.getHealth() + hero.getMana();
+
             if (potion.getType() == Potion.PotionType.HEALTH) {
                 hero.restoreHealth(potion.getRestoreAmount());
             } else {
                 hero.restoreMana(potion.getRestoreAmount());
+            }
+
+            // Keep the potion if it restored nothing
+            if (hero.getHealth() + hero.getMana() == before) {
+                return "You don't need that potion right now.";
             }
 
             backpack.removeItem(item);
@@ -52,7 +55,7 @@ public class UseCommand implements Command {
         if (item instanceof Scroll) {
             Scroll scroll = (Scroll) item;
 
-            if (hero.getLearnedSpells().contains(scroll.getSpell())) {
+            if (hero.knowsSpell(scroll.getSpell().getName())) {
                 return "You already know this spell.";
             }
 
@@ -68,5 +71,10 @@ public class UseCommand implements Command {
         }
 
         return "You cannot use this item right now.";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Use an item from your backpack: USE <item>";
     }
 }

@@ -14,18 +14,18 @@ public class TakeCommand implements Command {
     public String execute(Game game, String[] args) {
 
         // Check if an item name was provided
-        if (args == null || args.length == 0) {
+        if (args.length == 0) {
             return "Please specify an item to take.";
-        }
-
-        // Check if the game is available
-        if (game == null) {
-            return "No game is currently running.";
         }
 
         Hero hero = game.getHero();
         Location location = hero.getCurrentLocation();
         Backpack backpack = hero.getBackpack();
+
+        // Enemies guard the items of their location
+        if (location.hasLivingEnemy()) {
+            return "An enemy stops you from taking anything.";
+        }
 
         // Join the words to get the full item name
         String itemName = String.join(" ", args).trim();
@@ -46,5 +46,10 @@ public class TakeCommand implements Command {
         location.removeItem(item);
 
         return "You picked up " + item.getName() + ".";
+    }
+
+    @Override
+    public String getDescription() {
+        return "Pick up an item: TAKE <item>";
     }
 }
