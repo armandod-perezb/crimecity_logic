@@ -2,15 +2,16 @@ package crimecity.command;
 
 import crimecity.game.Game;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeMap;
 
 public class CommandManager {
 
     private Map<String, Command> commands;
 
     public CommandManager() {
-        commands = new HashMap<>();
+        // A TreeMap keeps the names in alphabetical order
+        commands = new TreeMap<>();
     }
 
     // Add a command to the notebook
@@ -36,7 +37,7 @@ public class CommandManager {
     public String getCommandNames() {
         String s = "";
         for (String name : commands.keySet()) {
-            s = s + name + "\n";
+            s = s + name + " - " + commands.get(name).getDescription() + "\n";
         }
         return s;
     }
@@ -57,10 +58,20 @@ public class CommandManager {
 
         Command command = commands.get(name);
         if (command == null) {
+            if (name.equals("ATTACK") && game.isStunned()) {
+                return "You are stunned! You cannot attack yet.";
+            }
             return "Unknown command. Type HELP to see the commands.";
         }
-        game.advanceTime(command.getTime());
-        return command.execute(game, args);
+
+        game.clearFailure();
+        String result = command.execute(game, args);
+
+        // A command that failed takes no time
+        if (!game.hasActionFailed()) {
+            game.advanceTime(command.getTime());
+        }
+        return result;
     }
 
 

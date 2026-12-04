@@ -47,6 +47,14 @@ public class Wizard extends Enemy {
         return true;
     }
 
+    // A wizard uses magic while it has enough mana, then attacks normally
+    @Override
+    public void attack(GameCharacter target) {
+        if (!castSpell(target)) {
+            super.attack(target);
+        }
+    }
+
     // Restore mana points
     public void restoreMana(int amount) {
         if (amount > 0) {
