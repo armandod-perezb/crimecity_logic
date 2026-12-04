@@ -5,9 +5,11 @@ import crimecity.characters.Hero;
 import crimecity.characters.NPC;
 import crimecity.characters.Wizard;
 import crimecity.item.Key;
+import crimecity.item.Note;
 import crimecity.item.Potion;
 import crimecity.item.Scroll;
 import crimecity.spell.AttackSpell;
+import crimecity.spell.DetectSpell;
 import crimecity.spell.HealingSpell;
 import crimecity.spell.StunSpell;
 import crimecity.world.exit.CodeExit;
@@ -71,6 +73,8 @@ public class World {
         tower.addExit("warehouse", new OpenExit(warehouse));
 
         // Items
+        home.addItem(new Scroll("detect scroll", "A scroll that teaches the Detect spell.",
+                1, new DetectSpell()));
         bar.addItem(new Scroll("attack scroll", "A scroll that teaches the Attack spell.",
                 1, new AttackSpell()));
         bar.addItem(new Potion("mana potion", "Restores 30 mana points.",
@@ -81,6 +85,10 @@ public class World {
                 2, Potion.PotionType.HEALTH, 40));
         warehouse.addItem(new Scroll("healing scroll", "A scroll that teaches the Healing spell.",
                 1, new HealingSpell()));
+
+        // Hidden items (only the Detect spell reveals them)
+        warehouse.addHiddenItem(new Note("secret note",
+                "Your sister's handwriting: 'The sorcerer runs out of mana after three spells.'", 1));
 
         // Characters (they add themselves to their location)
         new Enemy("Thug", 30, 8, alley);

@@ -28,6 +28,9 @@ public class Location {
     // Items lying on the floor of this location
     private final List<Item> items;
 
+    // Items that cannot be seen or taken until they are revealed
+    private final List<Item> hiddenItems;
+
     public Location(String name) {
         this(name, "");
     }
@@ -37,6 +40,7 @@ public class Location {
         this.description = description == null ? "" : description;
         this.exits = new HashMap<>();
         this.items = new ArrayList<>();
+        this.hiddenItems = new ArrayList<>();
         this.characters = new ArrayList<>();
     }
 
@@ -107,6 +111,24 @@ public class Location {
             }
         }
         return null;
+    }
+
+    // ---------- Hidden items ----------
+
+    public void addHiddenItem(Item item) {
+        if (item != null && !hiddenItems.contains(item)) {
+            hiddenItems.add(item);
+        }
+    }
+
+    // Puts the hidden items on the floor and returns them (used by DetectSpell)
+    public List<Item> revealHiddenItems() {
+        List<Item> revealed = List.copyOf(hiddenItems);
+        for (Item item : revealed) {
+            addItem(item);
+        }
+        hiddenItems.clear();
+        return revealed;
     }
 
     // ---------- Characters ----------
