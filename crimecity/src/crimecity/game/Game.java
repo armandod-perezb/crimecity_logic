@@ -13,6 +13,7 @@ import crimecity.command.LookCommand;
 import crimecity.command.QuitCommand;
 import crimecity.command.StatusCommand;
 import crimecity.command.TakeCommand;
+import crimecity.command.TalkCommand;
 import crimecity.command.UseCommand;
 import crimecity.world.World;
 
@@ -50,6 +51,7 @@ public class Game {
         this.commandManager.register("CAST", new CastCommand());
         this.commandManager.register("DROP", new DropCommand());
         this.commandManager.register("STATUS", new StatusCommand());
+        this.commandManager.register("TALK", new TalkCommand());
 
         this.state = GameState.RUNNING;
         this.remainingTime = 360;
@@ -157,6 +159,11 @@ public class Game {
 
         while (this.state == GameState.RUNNING) {
             System.out.print("> ");
+            // The input can be closed (Ctrl+Z or Ctrl+D): we quit the game
+            if (!scanner.hasNextLine()) {
+                quit();
+                break;
+            }
             String input = scanner.nextLine();
 
             // Checked before the command, so the turn that stuns is not counted
