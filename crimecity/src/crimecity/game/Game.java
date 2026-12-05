@@ -159,6 +159,11 @@ public class Game {
 
         while (this.state == GameState.RUNNING) {
             System.out.print("> ");
+            // The input can be closed (Ctrl+Z or Ctrl+D): we quit the game
+            if (!scanner.hasNextLine()) {
+                quit();
+                break;
+            }
             String input = scanner.nextLine();
 
             // Checked before the command, so the turn that stuns is not counted

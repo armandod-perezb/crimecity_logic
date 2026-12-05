@@ -30,6 +30,9 @@ public class TalkCommand implements Command {
         if (character == null || character == hero) {
             return game.fail("There is no one called " + s + " here.");
         }
+        if (!character.isAlive()) {
+            return game.fail(character.getName() + " cannot talk anymore.");
+        }
         return character.getName() + ": " + character.interact();
     }
 

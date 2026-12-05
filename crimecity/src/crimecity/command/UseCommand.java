@@ -16,7 +16,7 @@ public class UseCommand implements Command {
     public String execute(Game game, String[] args) {
 
         if (args.length == 0) {
-            return "Please specify an item to use.";
+            return game.fail("Please specify an item to use.");
         }
 
         Hero hero = game.getHero();
@@ -27,7 +27,7 @@ public class UseCommand implements Command {
         Item item = backpack.findItem(itemName);
 
         if (item == null) {
-            return "You don't have that item.";
+            return game.fail("You don't have that item.");
         }
 
         // Restore health or mana using a potion
@@ -44,7 +44,7 @@ public class UseCommand implements Command {
 
             // Keep the potion if it restored nothing
             if (hero.getHealth() + hero.getMana() == before) {
-                return "You don't need that potion right now.";
+                return game.fail("You don't need that potion right now.");
             }
 
             backpack.removeItem(item);
@@ -56,7 +56,7 @@ public class UseCommand implements Command {
             Scroll scroll = (Scroll) item;
 
             if (hero.knowsSpell(scroll.getSpell().getName())) {
-                return "You already know this spell.";
+                return game.fail("You already know this spell.");
             }
 
             hero.learnSpell(scroll.getSpell());
@@ -67,10 +67,10 @@ public class UseCommand implements Command {
 
         // Keys are not used by hand: LockedExit looks for them in the backpack
         if (item instanceof Key) {
-            return "You don't need to use the key. Keep it in your backpack to open its door.";
+            return game.fail("You don't need to use the key. Keep it in your backpack to open its door.");
         }
 
-        return "You cannot use this item right now.";
+        return game.fail("You cannot use this item right now.");
     }
 
     @Override

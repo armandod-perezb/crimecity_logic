@@ -15,7 +15,7 @@ public class TakeCommand implements Command {
 
         // Check if an item name was provided
         if (args.length == 0) {
-            return "Please specify an item to take.";
+            return game.fail("Please specify an item to take.");
         }
 
         Hero hero = game.getHero();
@@ -24,7 +24,7 @@ public class TakeCommand implements Command {
 
         // Enemies guard the items of their location
         if (location.hasLivingEnemy()) {
-            return "An enemy stops you from taking anything.";
+            return game.fail("An enemy stops you from taking anything.");
         }
 
         // Join the words to get the full item name
@@ -34,12 +34,12 @@ public class TakeCommand implements Command {
         Item item = location.findItem(itemName);
 
         if (item == null) {
-            return "There is no item called " + itemName + " here.";
+            return game.fail("There is no item called " + itemName + " here.");
         }
 
         // addItem returns false if there is not enough space
         if (!backpack.addItem(item)) {
-            return "There is not enough space in your backpack.";
+            return game.fail("There is not enough space in your backpack.");
         }
 
         // Remove the item from the location
