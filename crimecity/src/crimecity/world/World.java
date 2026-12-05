@@ -31,6 +31,8 @@ public class World {
     // Characters needed to know if the game is won
     private Wizard sorcerer;
     private NPC sister;
+    private NPC colleague;
+    private NPC informant;
 
     public World() {
         locations = new HashMap<>();
@@ -44,13 +46,15 @@ public class World {
         Location street = new Location("street",
                 "A dark street. A metal door leads to an old warehouse.");
         Location bar = new Location("bar",
-                "An empty bar. Someone scratched on the counter: 'tower code 1347'.");
+                "An empty bar. A man is sitting alone in the corner. You know him: he is your informant.");
         Location alley = new Location("alley",
                 "A narrow alley that smells of trouble.");
         Location warehouse = new Location("warehouse",
                 "A dusty warehouse. A door with a keypad leads to the tower.");
         Location tower = new Location("tower",
                 "The top of the tower. The sorcerer is waiting for you.");
+        Location police = new Location("police",
+                "Your police station. It is empty at this hour, except for your colleague.");
 
         addLocation(home);
         addLocation(street);
@@ -58,6 +62,7 @@ public class World {
         addLocation(alley);
         addLocation(warehouse);
         addLocation(tower);
+        addLocation(police);
         this.start = home;
 
         // Exits
@@ -66,11 +71,13 @@ public class World {
         street.addExit("bar", new OpenExit(bar));
         street.addExit("alley", new OpenExit(alley));
         street.addExit("warehouse", new LockedExit(warehouse, "warehouse"));
+        street.addExit("police", new OpenExit(police));
         bar.addExit("street", new OpenExit(street));
         alley.addExit("street", new OpenExit(street));
         warehouse.addExit("street", new OpenExit(street));
         warehouse.addExit("tower", new CodeExit(tower, "1347"));
         tower.addExit("warehouse", new OpenExit(warehouse));
+        police.addExit("street", new OpenExit(street)); 
 
         // Items
         home.addItem(new Scroll("detect scroll", "A scroll that teaches the Detect spell.",
@@ -98,6 +105,15 @@ public class World {
 
         this.sorcerer = new Wizard("Sorcerer", 90, 8, 30, 20, 10, tower);
         this.sister = new NPC("Sister", "You came for me!", tower);
+        this.colleague = new NPC("Colleague",
+                "Your sister has been kidnapped? We will search on our side, you search on yours. "
+                + "If you need backup, call us and we will come right away.",
+                police);
+        this.informant = new NPC("Informant",
+                "Not so loud, someone could hear us... Yeah, I heard about your sister. "
+                + "It's the sorcerer, he keeps her at the top of the tower, behind the old warehouse. "
+                + "The door needs a code: 1347. And you didn't get it from me.",
+                bar);
     }
 
     // The sister is rescued when the sorcerer is defeated and the hero is with her

@@ -66,6 +66,7 @@ public class Game {
     public void win() {
         System.out.println();
         System.out.println("The sorcerer falls to the ground. You untie your sister.");
+        System.out.println("You call your colleagues for backup.");
         System.out.println("Together, you run down the tower and out of the warehouse...");
         System.out.println("WEE-OOO WEE-OOO! Police cars and ambulances arrive, lights flashing.");
         System.out.println("Your colleagues arrest the sorcerer. Your sister is safe.");
