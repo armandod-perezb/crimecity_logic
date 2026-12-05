@@ -6,10 +6,12 @@ import crimecity.characters.Hero;
 import crimecity.command.AttackCommand;
 import crimecity.command.CastCommand;
 import crimecity.command.CommandManager;
+import crimecity.command.DropCommand;
 import crimecity.command.GoCommand;
 import crimecity.command.HelpCommand;
 import crimecity.command.LookCommand;
 import crimecity.command.QuitCommand;
+import crimecity.command.StatusCommand;
 import crimecity.command.TakeCommand;
 import crimecity.command.UseCommand;
 import crimecity.world.World;
@@ -46,6 +48,8 @@ public class Game {
         this.commandManager.register("HELP", new HelpCommand());
         this.commandManager.register("LOOK", new LookCommand());
         this.commandManager.register("CAST", new CastCommand());
+        this.commandManager.register("DROP", new DropCommand());
+        this.commandManager.register("STATUS", new StatusCommand());
 
         this.state = GameState.RUNNING;
         this.remainingTime = 360;
@@ -77,6 +81,11 @@ public class Game {
 
     public CommandManager getCommandManager() {
         return this.commandManager;
+    }
+
+    // Time left before sunrise (in minutes)
+    public int getRemainingTime() {
+        return this.remainingTime;
     }
 
     // Makes time pass (in minutes)
