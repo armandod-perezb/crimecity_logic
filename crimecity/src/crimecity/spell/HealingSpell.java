@@ -17,8 +17,11 @@ public class HealingSpell extends Spell {
         if (target == null) {
             return "There is no one to heal.";
         }
+        int before = target.getHealth();
         target.restoreHealth(HEAL_AMOUNT);
+        // Health cannot go over the maximum, so we count what was really recovered
+        int recovered = target.getHealth() - before;
         return "You cast " + getName() + ". " + target.getName()
-                + " recovers " + HEAL_AMOUNT + " health points.";
+                + " recovers " + recovered + " health points.";
     }
 }
