@@ -27,19 +27,29 @@ java -cp bin crimecity.Main
 
 ## Tests
 
-The tests are in `crimecity/tests` and use JUnit 5. Download [junit-platform-console-standalone-1.11.4.jar](https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar) into a `crimecity/lib` folder.
+## Tests
 
-Then, from the `crimecity` folder (Git Bash, Linux or macOS):
+The tests are in crimecity/tests  and use JUnit 4. Download these two files into a crimecity/lib folder:
 
-javac -d bin/tests -cp lib/junit-platform-console-standalone-1.11.4.jar $(find src tests -name "*.java")
-java -jar lib/junit-platform-console-standalone-1.11.4.jar execute -cp bin/tests --scan-classpath
+- [junit-4.13.2.jar](https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar)
+- [hamcrest-core-1.3.jar](https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar)
 
-- Unit tests: characters, items, spells, exits and commands.
-- Scenario tests (`ScenarioTest`): complete games, from typed commands to printed text.
+Then, from the crimecity folder (Linux, macOS or WSL):
+
+javac -d bin/tests -cp "lib/junit-4.13.2.jar:lib/hamcrest-core-1.3.jar" $(find src tests -name "*.java")
+java -cp "bin/tests:lib/junit-4.13.2.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore crimecity.CrimeCityTestSuite
+
+On Windows (Git Bash), replace the : between the paths with ;.
+
+`CrimeCityTestSuite` runs all the tests at once:
+
+- Unit tests: characters, items, spells, exits and the command manager.
+- Integration tests: the GO, TAKE, USE, DROP, ATTACK and CAST commands.
+- Scenario tests (ScenarioTest): complete games, from typed commands to printed text.
 
 ## How to play
 
-Type a command after the `>` sign and press Enter. Commands work in upper or lower case.
+Type a command after the '>' sign and press Enter. Commands work in upper or lower case.
 
 Each place shows its description, its items, its characters and its exits. Use the name of an exit to move, and the full name of an item or a character to interact with it:
 
