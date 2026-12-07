@@ -10,6 +10,41 @@ The phone rings in the middle of the night: your sister has been kidnapped by a 
 
 You have until 6 a.m. to find her. Every action takes time, so choose your moves carefully.
 
+## Installation
+
+You need Git and a Java Development Kit (JDK), version 17 or later. To check your Java version:
+
+javac -version
+
+Download the project, extract it if necessary and go to the game folder:
+
+cd projet-poo/crimecity
+
+Compile and start the game:
+
+javac -d bin -sourcepath src src/crimecity/Main.java
+java -cp bin crimecity.Main
+
+## How to play
+
+Type a command after the `>` sign and press Enter. Commands work in upper or lower case.
+
+Each place shows its description, its items, its characters and its exits. Use the name of an exit to move, and the full name of an item or a character to interact with it:
+
+> take detect scroll
+You picked up detect scroll.
+> use detect scroll
+You learned a new spell!
+> go street
+
+Some tips:
+
+- `USE` and `DROP` work on items in your backpack, so `TAKE` an item first. The backpack holds 5 items.
+- Using a scroll teaches you its spell. Using a potion restores health or mana.
+- You do not need to use a key: keep it in your backpack to open its door.
+- While an enemy is alive, you cannot take items there, and you can only go back the way you came.
+- `HELP` shows the commands, and `STATUS` shows how much time you have left.
+
 ## The places
 
 - home: your apartment, where the game starts. There is a scroll that teaches the Detect spell.
@@ -51,6 +86,7 @@ The game starts with 360 minutes before sunrise. Each command takes some time. A
 - `TAKE <item>`: put an item in your backpack. 2 min
 - `DROP <item>`: leave an item here. 2 min
 - `LOOK`: describe the place. 2 min
-- `STATUS`: show your health, mana and backpack. 0 min
+- `LOOK <name>`: examine an item or a character. 2 min
+- `STATUS`: show your health, mana, remaining time and backpack. 0 min
 - `HELP`: show the commands. 0 min
 - `QUIT`: quit the game. 0 min
