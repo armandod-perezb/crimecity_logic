@@ -27,6 +27,7 @@ class ItemCommandsTest {
         hero.setCurrentLocation(game.getWorld().getLocation(place));
     }
 
+    // The item leaves the floor
     @Test
     void takeMovesTheItemToTheBackpack() {
         run("take detect scroll");
@@ -35,6 +36,7 @@ class ItemCommandsTest {
         assertNull(hero.getCurrentLocation().findItem("detect scroll"));
     }
 
+    // The thug guards the key
     @Test
     void cannotTakeAnythingNearALivingEnemy() {
         goTo("alley");
@@ -45,6 +47,7 @@ class ItemCommandsTest {
         assertTrue(hero.getBackpack().isEmpty());
     }
 
+    // The scroll can be used only once
     @Test
     void usingAScrollTeachesTheSpellAndConsumesIt() {
         run("take detect scroll");
@@ -54,6 +57,7 @@ class ItemCommandsTest {
         assertTrue(hero.getBackpack().isEmpty());
     }
 
+    // Mana is already full, so the potion is not wasted
     @Test
     void uselessPotionIsKept() {
         goTo("bar");
@@ -65,6 +69,7 @@ class ItemCommandsTest {
         assertNotNull(hero.getBackpack().findItem("mana potion"));
     }
 
+    // 10 mana left plus 30 from the potion
     @Test
     void usefulPotionRestoresAndIsConsumed() {
         goTo("bar");
@@ -77,6 +82,7 @@ class ItemCommandsTest {
         assertTrue(hero.getBackpack().isEmpty());
     }
 
+    // The item goes to the current location
     @Test
     void dropPutsTheItemOnTheFloor() {
         run("take detect scroll");
@@ -88,6 +94,7 @@ class ItemCommandsTest {
         assertTrue(hero.getBackpack().isEmpty());
     }
 
+    // No item name, or an item that is not there
     @Test
     void missingItemsMakeTheCommandFail() {
         for (String input : new String[] {"take", "take gold", "use", "use gold", "drop", "drop gold"}) {

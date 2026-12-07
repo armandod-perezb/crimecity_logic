@@ -20,16 +20,19 @@ class GameCharacterTest {
         character = new NPC("Bob", "Hello", home);
     }
 
+    // A new character is listed in its location
     @Test
     void registersInItsStartingLocation() {
         assertTrue(home.getCharacters().contains(character));
     }
 
+    // A null starting location is rejected
     @Test
     void cannotStartWithoutLocation() {
         assertThrows(NullPointerException.class, () -> new NPC("Bob", "Hello", null));
     }
 
+    // Too much damage leaves 0 health, and the character is dead
     @Test
     void healthNeverGoesBelowZero() {
         character.takeDamage(500);
@@ -38,6 +41,7 @@ class GameCharacterTest {
         assertFalse(character.isAlive());
     }
 
+    // Healing stops at the maximum health
     @Test
     void healthNeverGoesOverMaximum() {
         character.takeDamage(10);
@@ -46,6 +50,7 @@ class GameCharacterTest {
         assertEquals(100, character.getHealth());
     }
 
+    // The old location loses the character and the new one gets it
     @Test
     void movingUpdatesBothLocations() {
         character.setCurrentLocation(street);
@@ -55,6 +60,7 @@ class GameCharacterTest {
         assertTrue(street.getCharacters().contains(character));
     }
 
+    // The character stays where it is
     @Test
     void movingToNullIsIgnored() {
         character.setCurrentLocation(null);

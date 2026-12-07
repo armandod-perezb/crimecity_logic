@@ -4,17 +4,20 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// Limits of the backpack: number of items and volume
 class BackpackTest {
 
     private static Item note(String name, int volume) {
         return new Note(name, "A note.", volume);
     }
 
+    // A backpack without space cannot be created
     @Test
     void volumeMustBePositive() {
         assertThrows(IllegalArgumentException.class, () -> new Backpack(0));
     }
 
+    // The sixth item is refused
     @Test
     void holdsAtMostFiveItems() {
         Backpack backpack = new Backpack(15);
@@ -26,6 +29,7 @@ class BackpackTest {
         assertEquals(5, backpack.getItemCount());
     }
 
+    // Boundary case of the volume
     @Test
     void acceptsExactlyTheMaximumVolumeButNotMore() {
         Backpack backpack = new Backpack(3);
@@ -35,6 +39,7 @@ class BackpackTest {
         assertEquals(3, backpack.getUsedVolume());
     }
 
+    // Invalid items are not stored
     @Test
     void refusesNullAndOtherBackpacks() {
         Backpack backpack = new Backpack(15);
@@ -44,6 +49,7 @@ class BackpackTest {
         assertTrue(backpack.isEmpty());
     }
 
+    // Search by name, with unknown and null names
     @Test
     void findsAnItemIgnoringCase() {
         Backpack backpack = new Backpack(15);

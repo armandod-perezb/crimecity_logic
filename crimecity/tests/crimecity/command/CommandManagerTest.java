@@ -33,6 +33,7 @@ class CommandManagerTest {
         };
     }
 
+    // The player's input is cleaned before use
     @Test
     void ignoresCaseAndExtraSpaces() {
         manager.register("echo", stub(false));
@@ -40,6 +41,7 @@ class CommandManagerTest {
         assertEquals("a|b", manager.execute("  EcHo   a   b ", game));
     }
 
+    // The command's time is removed from the 360 minutes
     @Test
     void successfulCommandTakesTime() {
         manager.register("ECHO", stub(false));
@@ -49,6 +51,7 @@ class CommandManagerTest {
         assertEquals(353, game.getRemainingTime());
     }
 
+    // A mistake does not cost any time
     @Test
     void failedCommandTakesNoTime() {
         manager.register("ECHO", stub(true));
@@ -58,6 +61,7 @@ class CommandManagerTest {
         assertEquals(360, game.getRemainingTime());
     }
 
+    // Nothing is executed
     @Test
     void emptyAndUnknownInputTakeNoTime() {
         assertEquals("", manager.execute("   ", game));
@@ -65,6 +69,7 @@ class CommandManagerTest {
         assertEquals(360, game.getRemainingTime());
     }
 
+    // The message is not 'Unknown command'
     @Test
     void explainsWhyAttackIsUnavailableWhenStunned() {
         game.stunHero();

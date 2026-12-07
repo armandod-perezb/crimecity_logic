@@ -32,6 +32,7 @@ class FightCommandsTest {
         return hero.getCurrentLocation().findCharacter(enemy);
     }
 
+    // 15 damage to the thug, 8 to the hero
     @Test
     void basicAttackHurtsAndTheEnemyStrikesBack() {
         GameCharacter thug = goToEnemy("alley", "Thug");
@@ -42,6 +43,7 @@ class FightCommandsTest {
         assertEquals(92, hero.getHealth());
     }
 
+    // The second attack kills the thug
     @Test
     void defeatedEnemyDoesNotStrikeBack() {
         GameCharacter thug = goToEnemy("alley", "Thug");
@@ -54,6 +56,7 @@ class FightCommandsTest {
         assertEquals(92, hero.getHealth());
     }
 
+    // The spell does 25 damage and costs 10 mana
     @Test
     void attackWithASpellUsesMana() {
         GameCharacter thug = goToEnemy("alley", "Thug");
@@ -65,6 +68,7 @@ class FightCommandsTest {
         assertEquals(40, hero.getMana());
     }
 
+    // The guard uses its Stun spell when attacked
     @Test
     void guardStunsTheHero() {
         goToEnemy("warehouse", "Guard");
@@ -74,6 +78,7 @@ class FightCommandsTest {
         assertTrue(game.isStunned());
     }
 
+    // Bad target, bad spell, or a spell reserved to enemies
     @Test
     void invalidAttacksFail() {
         goToEnemy("alley", "Thug");
@@ -88,6 +93,7 @@ class FightCommandsTest {
         assertEquals(100, hero.getHealth());
     }
 
+    // 30 health points for 15 mana
     @Test
     void castHealsTheHero() {
         hero.learnSpell(new HealingSpell());
@@ -99,6 +105,7 @@ class FightCommandsTest {
         assertEquals(35, hero.getMana());
     }
 
+    // No mana is spent on a refused spell
     @Test
     void castRefusesUnknownAndOffensiveSpells() {
         hero.learnSpell(new AttackSpell());
@@ -110,6 +117,7 @@ class FightCommandsTest {
         assertEquals(50, hero.getMana());
     }
 
+    // 5 mana left is not enough for Healing
     @Test
     void castFailsWithoutEnoughMana() {
         hero.learnSpell(new HealingSpell());

@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// Attacks of the enemies and of the wizard
 class EnemyTest {
 
     private Location place;
@@ -17,6 +18,7 @@ class EnemyTest {
         hero = new Hero("Agent", place);
     }
 
+    // The hero loses the enemy's damage
     @Test
     void livingEnemyDealsItsDamage() {
         new Enemy("Thug", 30, 8, place).attack(hero);
@@ -24,6 +26,7 @@ class EnemyTest {
         assertEquals(92, hero.getHealth());
     }
 
+    // A defeated enemy cannot attack
     @Test
     void deadEnemyDealsNoDamage() {
         Enemy thug = new Enemy("Thug", 30, 8, place);
@@ -34,11 +37,13 @@ class EnemyTest {
         assertEquals(100, hero.getHealth());
     }
 
+    // An attack must never heal the target
     @Test
     void negativeDamageBecomesZero() {
         assertEquals(0, new Enemy("Thug", 30, -8, place).getAttackDamage());
     }
 
+    // Without mana the wizard falls back to its normal attack
     @Test
     void wizardUsesMagicThenNormalAttacks() {
         Wizard wizard = new Wizard("Sorcerer", 90, 8, 10, 20, 10, place);
@@ -51,6 +56,7 @@ class EnemyTest {
         assertEquals(72, hero.getHealth());
     }
 
+    // No target: nothing happens and no mana is lost
     @Test
     void wizardCannotCastOnNoTarget() {
         Wizard wizard = new Wizard("Sorcerer", 90, 8, 10, 20, 10, place);

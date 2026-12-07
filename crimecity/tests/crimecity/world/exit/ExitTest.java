@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// Conditions to go through each type of exit
 class ExitTest {
 
     private Location target;
@@ -19,16 +20,19 @@ class ExitTest {
         hero = new Hero("Agent", new Location("start"));
     }
 
+    // An exit to nowhere is rejected
     @Test
     void anExitNeedsATarget() {
         assertThrows(IllegalArgumentException.class, () -> new OpenExit(null));
     }
 
+    // No key or code needed
     @Test
     void openExitCanAlwaysBeUsed() {
         assertTrue(new OpenExit(target).canUse(hero, null));
     }
 
+    // Right code, wrong code and no code
     @Test
     void codeExitNeedsTheExactCode() {
         CodeExit exit = new CodeExit(target, "1347");
@@ -38,6 +42,7 @@ class ExitTest {
         assertFalse(exit.canUse(hero, null));
     }
 
+    // No key, wrong key, right key and no hero
     @Test
     void lockedExitNeedsTheMatchingKey() {
         LockedExit exit = new LockedExit(target, "warehouse");

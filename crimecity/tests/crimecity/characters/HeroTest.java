@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// Mana, spells and movement of the hero
 class HeroTest {
 
     private Location home;
@@ -18,6 +19,7 @@ class HeroTest {
         hero = new Hero("Agent", home);
     }
 
+    // All the mana can be used, but not more
     @Test
     void usesManaOnlyWhenThereIsEnough() {
         assertTrue(hero.useMana(50));
@@ -25,12 +27,14 @@ class HeroTest {
         assertEquals(0, hero.getMana());
     }
 
+    // A negative cost must not give mana
     @Test
     void refusesNegativeManaUse() {
         assertFalse(hero.useMana(-5));
         assertEquals(50, hero.getMana());
     }
 
+    // Mana stays between its current value and the maximum
     @Test
     void restoredManaIsCappedAndNegativeAmountIgnored() {
         hero.useMana(10);
@@ -41,6 +45,7 @@ class HeroTest {
         assertEquals(50, hero.getMana());
     }
 
+    // Duplicates and null are ignored
     @Test
     void learnsASpellOnlyOnce() {
         hero.learnSpell(new AttackSpell());
@@ -51,6 +56,7 @@ class HeroTest {
         assertTrue(hero.knowsSpell("ATTACK"));
     }
 
+    // Needed to go back when an enemy blocks the way
     @Test
     void remembersThePreviousLocation() {
         assertNull(hero.getPreviousLocation());

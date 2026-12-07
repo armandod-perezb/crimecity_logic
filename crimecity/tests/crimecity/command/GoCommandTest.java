@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// GO: moving between locations
 class GoCommandTest {
 
     private Game game;
@@ -23,6 +24,7 @@ class GoCommandTest {
         return game.getHero().getCurrentLocation().getName();
     }
 
+    // The direction ignores case and the move takes 20 minutes
     @Test
     void movesThroughAnOpenExit() {
         run("go STREET");
@@ -31,6 +33,7 @@ class GoCommandTest {
         assertEquals(340, game.getRemainingTime());
     }
 
+    // The hero does not move and no time passes
     @Test
     void refusesMissingOrUnknownDirection() {
         run("go");
@@ -40,6 +43,7 @@ class GoCommandTest {
         assertEquals(360, game.getRemainingTime());
     }
 
+    // The hero stays in the street
     @Test
     void warehouseIsLockedWithoutTheKey() {
         run("go street");
@@ -48,6 +52,7 @@ class GoCommandTest {
         assertEquals("street", place());
     }
 
+    // No code, wrong code, then the right one
     @Test
     void towerNeedsTheRightCode() {
         game.getHero().setCurrentLocation(game.getWorld().getLocation("warehouse"));
@@ -61,6 +66,7 @@ class GoCommandTest {
         assertEquals("tower", place());
     }
 
+    // The tower is blocked, the street is not
     @Test
     void livingEnemyOnlyLetsTheHeroGoBack() {
         game.getHero().setCurrentLocation(game.getWorld().getLocation("street"));

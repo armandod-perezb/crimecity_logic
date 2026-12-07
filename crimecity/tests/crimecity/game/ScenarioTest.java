@@ -30,6 +30,7 @@ class ScenarioTest {
         return output.toString();
     }
 
+    // Full route: key, attack scroll, guard, health potion, sorcerer
     @Test
     void theGameCanBeWon() {
         String output = play(
@@ -45,6 +46,7 @@ class ScenarioTest {
         assertTrue(output.contains("You rescued your sister before sunrise"), output);
     }
 
+    // The hero can attack again after two commands
     @Test
     void theStunEndsAfterTwoCommands() {
         String output = play(
@@ -67,6 +69,7 @@ class ScenarioTest {
         assertTrue(play(commands).contains("The sun is rising"));
     }
 
+    // Defeat when the health reaches 0
     @Test
     void theGameIsLostWithoutHealth() {
         ByteArrayOutputStream output = new ByteArrayOutputStream();
@@ -80,6 +83,7 @@ class ScenarioTest {
         assertTrue(output.toString().contains("You have no health left"));
     }
 
+    // QUIT says goodbye and stops the loop
     @Test
     void quitEndsTheGame() {
         assertTrue(play("quit").contains("Goodbye"));
