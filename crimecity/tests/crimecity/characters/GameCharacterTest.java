@@ -1,20 +1,20 @@
 package crimecity.characters;
 
 import crimecity.world.Location;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // Behaviour shared by every character, tested through an NPC
-class GameCharacterTest {
+public class GameCharacterTest {
 
     private Location home;
     private Location street;
     private NPC character;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         home = new Location("home");
         street = new Location("street");
         character = new NPC("Bob", "Hello", home);
@@ -22,19 +22,19 @@ class GameCharacterTest {
 
     // A new character is listed in its location
     @Test
-    void registersInItsStartingLocation() {
+    public void registersInItsStartingLocation() {
         assertTrue(home.getCharacters().contains(character));
     }
 
     // A null starting location is rejected
-    @Test
-    void cannotStartWithoutLocation() {
-        assertThrows(NullPointerException.class, () -> new NPC("Bob", "Hello", null));
+    @Test(expected = NullPointerException.class)
+    public void cannotStartWithoutLocation() {
+        new NPC("Bob", "Hello", null);
     }
 
     // Too much damage leaves 0 health, and the character is dead
     @Test
-    void healthNeverGoesBelowZero() {
+    public void healthNeverGoesBelowZero() {
         character.takeDamage(500);
 
         assertEquals(0, character.getHealth());
@@ -43,7 +43,7 @@ class GameCharacterTest {
 
     // Healing stops at the maximum health
     @Test
-    void healthNeverGoesOverMaximum() {
+    public void healthNeverGoesOverMaximum() {
         character.takeDamage(10);
         character.restoreHealth(500);
 
@@ -52,7 +52,7 @@ class GameCharacterTest {
 
     // The old location loses the character and the new one gets it
     @Test
-    void movingUpdatesBothLocations() {
+    public void movingUpdatesBothLocations() {
         character.setCurrentLocation(street);
 
         assertSame(street, character.getCurrentLocation());
@@ -62,7 +62,7 @@ class GameCharacterTest {
 
     // The character stays where it is
     @Test
-    void movingToNullIsIgnored() {
+    public void movingToNullIsIgnored() {
         character.setCurrentLocation(null);
 
         assertSame(home, character.getCurrentLocation());

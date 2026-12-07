@@ -1,26 +1,26 @@
 package crimecity.characters;
 
 import crimecity.world.Location;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // Attacks of the enemies and of the wizard
-class EnemyTest {
+public class EnemyTest {
 
     private Location place;
     private Hero hero;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         place = new Location("alley");
         hero = new Hero("Agent", place);
     }
 
     // The hero loses the enemy's damage
     @Test
-    void livingEnemyDealsItsDamage() {
+    public void livingEnemyDealsItsDamage() {
         new Enemy("Thug", 30, 8, place).attack(hero);
 
         assertEquals(92, hero.getHealth());
@@ -28,7 +28,7 @@ class EnemyTest {
 
     // A defeated enemy cannot attack
     @Test
-    void deadEnemyDealsNoDamage() {
+    public void deadEnemyDealsNoDamage() {
         Enemy thug = new Enemy("Thug", 30, 8, place);
         thug.takeDamage(30);
 
@@ -39,13 +39,13 @@ class EnemyTest {
 
     // An attack must never heal the target
     @Test
-    void negativeDamageBecomesZero() {
+    public void negativeDamageBecomesZero() {
         assertEquals(0, new Enemy("Thug", 30, -8, place).getAttackDamage());
     }
 
     // Without mana the wizard falls back to its normal attack
     @Test
-    void wizardUsesMagicThenNormalAttacks() {
+    public void wizardUsesMagicThenNormalAttacks() {
         Wizard wizard = new Wizard("Sorcerer", 90, 8, 10, 20, 10, place);
 
         wizard.attack(hero);
@@ -58,7 +58,7 @@ class EnemyTest {
 
     // No target: nothing happens and no mana is lost
     @Test
-    void wizardCannotCastOnNoTarget() {
+    public void wizardCannotCastOnNoTarget() {
         Wizard wizard = new Wizard("Sorcerer", 90, 8, 10, 20, 10, place);
 
         assertFalse(wizard.castSpell(null));

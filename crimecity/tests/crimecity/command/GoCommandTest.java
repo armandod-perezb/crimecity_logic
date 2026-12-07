@@ -1,32 +1,34 @@
 package crimecity.command;
 
 import crimecity.game.Game;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // GO: moving between locations
-class GoCommandTest {
+public class GoCommandTest {
 
     private Game game;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         game = new Game();
     }
 
+    // Executes a command as if the player typed it
     private String run(String input) {
         return game.getCommandManager().execute(input, game);
     }
 
+    // Name of the place where the hero is
     private String place() {
         return game.getHero().getCurrentLocation().getName();
     }
 
     // The direction ignores case and the move takes 20 minutes
     @Test
-    void movesThroughAnOpenExit() {
+    public void movesThroughAnOpenExit() {
         run("go STREET");
 
         assertEquals("street", place());
@@ -35,7 +37,7 @@ class GoCommandTest {
 
     // The hero does not move and no time passes
     @Test
-    void refusesMissingOrUnknownDirection() {
+    public void refusesMissingOrUnknownDirection() {
         run("go");
         run("go moon");
 
@@ -45,7 +47,7 @@ class GoCommandTest {
 
     // The hero stays in the street
     @Test
-    void warehouseIsLockedWithoutTheKey() {
+    public void warehouseIsLockedWithoutTheKey() {
         run("go street");
 
         assertTrue(run("go warehouse").contains("locked"));
@@ -54,7 +56,7 @@ class GoCommandTest {
 
     // No code, wrong code, then the right one
     @Test
-    void towerNeedsTheRightCode() {
+    public void towerNeedsTheRightCode() {
         game.getHero().setCurrentLocation(game.getWorld().getLocation("warehouse"));
         // The guard only lets the hero go back, so it is defeated first
         game.getHero().getCurrentLocation().findCharacter("Guard").takeDamage(45);
@@ -68,7 +70,7 @@ class GoCommandTest {
 
     // The tower is blocked, the street is not
     @Test
-    void livingEnemyOnlyLetsTheHeroGoBack() {
+    public void livingEnemyOnlyLetsTheHeroGoBack() {
         game.getHero().setCurrentLocation(game.getWorld().getLocation("street"));
         game.getHero().setCurrentLocation(game.getWorld().getLocation("warehouse"));
 

@@ -1,69 +1,73 @@
 package crimecity.command;
 
 import crimecity.game.Game;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
-// Uses stub commands so that CommandManager is tested on its own
-class CommandManagerTest {
+// Tests CommandManager with the real commands of the game
+public class CommandManagerTest {
 
     private Game game;
     private CommandManager manager;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         game = new Game();
-        manager = new CommandManager();
+        manager = game.getCommandManager();
     }
 
-    private static Command stub(boolean fails) {
-        return new Command() {
-            @Override
-            public String execute(Game game, String[] args) {
-                String result = String.join("|", args);
-                return fails ? game.fail(result) : result;
-            }
+    // A registered command is found, whatever the case of its name
+    @Test
+    public void registerAndHas() {
+        CommandManager newManager = new CommandManager();
+        newManager.register("quit", new QuitCommand());
 
-            @Override
-            public int getTime() {
-                return 7;
-            }
-        };
+        assertTrue(newManager.has("QUIT"));
+        assertTrue(newManager.has("Quit"));
+        assertFalse(newManager.has("GO"));
+    }
+
+    // A removed command is not found anymore
+    @Test
+    public void unregisterRemovesTheCommand() {
+        CommandManager newManager = new CommandManager();
+        newManager.register("QUIT", new QuitCommand());
+
+        newManager.unregister("quit");
+
+        assertFalse(newManager.has("QUIT"));
     }
 
     // The player's input is cleaned before use
     @Test
-    void ignoresCaseAndExtraSpaces() {
-        manager.register("echo", stub(false));
+    public void ignoresCaseAndExtraSpaces() {
+        manager.execute("   Go    STREET  ", game);
 
-        assertEquals("a|b", manager.execute("  EcHo   a   b ", game));
+        assertEquals("street", game.getHero().getCurrentLocation().getName());
     }
 
-    // The command's time is removed from the 360 minutes
+    // The command's time is removed from the 360 minutes (GO takes 20)
     @Test
-    void successfulCommandTakesTime() {
-        manager.register("ECHO", stub(false));
+    public void successfulCommandTakesTime() {
+        manager.execute("go street", game);
 
-        manager.execute("echo", game);
-
-        assertEquals(353, game.getRemainingTime());
+        assertEquals(340, game.getRemainingTime());
     }
 
     // A mistake does not cost any time
     @Test
-    void failedCommandTakesNoTime() {
-        manager.register("ECHO", stub(true));
+    public void failedCommandTakesNoTime() {
+        manager.execute("go moon", game);
 
-        manager.execute("echo", game);
-
+        assertTrue(game.hasActionFailed());
         assertEquals(360, game.getRemainingTime());
     }
 
     // Nothing is executed
     @Test
-    void emptyAndUnknownInputTakeNoTime() {
+    public void emptyAndUnknownInputTakeNoTime() {
         assertEquals("", manager.execute("   ", game));
         assertTrue(manager.execute("dance", game).startsWith("Unknown command"));
         assertEquals(360, game.getRemainingTime());
@@ -71,10 +75,10 @@ class CommandManagerTest {
 
     // The message is not 'Unknown command'
     @Test
-    void explainsWhyAttackIsUnavailableWhenStunned() {
+    public void explainsWhyAttackIsUnavailableWhenStunned() {
         game.stunHero();
 
-        String result = game.getCommandManager().execute("attack Thug", game);
+        String result = manager.execute("attack Thug", game);
 
         assertTrue(result.contains("stunned"));
     }

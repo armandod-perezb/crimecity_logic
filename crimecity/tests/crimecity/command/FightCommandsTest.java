@@ -6,27 +6,29 @@ import crimecity.game.Game;
 import crimecity.spell.AttackSpell;
 import crimecity.spell.HealingSpell;
 import crimecity.spell.StunSpell;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // ATTACK and CAST
-class FightCommandsTest {
+public class FightCommandsTest {
 
     private Game game;
     private Hero hero;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         game = new Game();
         hero = game.getHero();
     }
 
+    // Executes a command as if the player typed it
     private String run(String input) {
         return game.getCommandManager().execute(input, game);
     }
 
+    // Puts the hero in a place and returns the enemy that is there
     private GameCharacter goToEnemy(String place, String enemy) {
         hero.setCurrentLocation(game.getWorld().getLocation(place));
         return hero.getCurrentLocation().findCharacter(enemy);
@@ -34,7 +36,7 @@ class FightCommandsTest {
 
     // 15 damage to the thug, 8 to the hero
     @Test
-    void basicAttackHurtsAndTheEnemyStrikesBack() {
+    public void basicAttackHurtsAndTheEnemyStrikesBack() {
         GameCharacter thug = goToEnemy("alley", "Thug");
 
         run("attack thug");
@@ -45,7 +47,7 @@ class FightCommandsTest {
 
     // The second attack kills the thug
     @Test
-    void defeatedEnemyDoesNotStrikeBack() {
+    public void defeatedEnemyDoesNotStrikeBack() {
         GameCharacter thug = goToEnemy("alley", "Thug");
 
         run("attack thug");
@@ -58,7 +60,7 @@ class FightCommandsTest {
 
     // The spell does 25 damage and costs 10 mana
     @Test
-    void attackWithASpellUsesMana() {
+    public void attackWithASpellUsesMana() {
         GameCharacter thug = goToEnemy("alley", "Thug");
         hero.learnSpell(new AttackSpell());
 
@@ -70,7 +72,7 @@ class FightCommandsTest {
 
     // The guard uses its Stun spell when attacked
     @Test
-    void guardStunsTheHero() {
+    public void guardStunsTheHero() {
         goToEnemy("warehouse", "Guard");
 
         run("attack guard");
@@ -80,7 +82,7 @@ class FightCommandsTest {
 
     // Bad target, bad spell, or a spell reserved to enemies
     @Test
-    void invalidAttacksFail() {
+    public void invalidAttacksFail() {
         goToEnemy("alley", "Thug");
         hero.learnSpell(new StunSpell());
 
@@ -88,14 +90,14 @@ class FightCommandsTest {
                 "attack thug with fire", "attack thug with stun"};
         for (String input : inputs) {
             run(input);
-            assertTrue(game.hasActionFailed(), input);
+            assertTrue(input, game.hasActionFailed());
         }
         assertEquals(100, hero.getHealth());
     }
 
     // 30 health points for 15 mana
     @Test
-    void castHealsTheHero() {
+    public void castHealsTheHero() {
         hero.learnSpell(new HealingSpell());
         hero.takeDamage(50);
 
@@ -107,19 +109,20 @@ class FightCommandsTest {
 
     // No mana is spent on a refused spell
     @Test
-    void castRefusesUnknownAndOffensiveSpells() {
+    public void castRefusesUnknownAndOffensiveSpells() {
         hero.learnSpell(new AttackSpell());
 
-        for (String input : new String[] {"cast", "cast healing", "cast attack"}) {
+        String[] inputs = {"cast", "cast healing", "cast attack"};
+        for (String input : inputs) {
             run(input);
-            assertTrue(game.hasActionFailed(), input);
+            assertTrue(input, game.hasActionFailed());
         }
         assertEquals(50, hero.getMana());
     }
 
     // 5 mana left is not enough for Healing
     @Test
-    void castFailsWithoutEnoughMana() {
+    public void castFailsWithoutEnoughMana() {
         hero.learnSpell(new HealingSpell());
         hero.useMana(45);
 

@@ -2,34 +2,36 @@ package crimecity.command;
 
 import crimecity.characters.Hero;
 import crimecity.game.Game;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // TAKE, USE and DROP
-class ItemCommandsTest {
+public class ItemCommandsTest {
 
     private Game game;
     private Hero hero;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         game = new Game();
         hero = game.getHero();
     }
 
+    // Executes a command as if the player typed it
     private String run(String input) {
         return game.getCommandManager().execute(input, game);
     }
 
+    // Puts the hero in a place
     private void goTo(String place) {
         hero.setCurrentLocation(game.getWorld().getLocation(place));
     }
 
     // The item leaves the floor
     @Test
-    void takeMovesTheItemToTheBackpack() {
+    public void takeMovesTheItemToTheBackpack() {
         run("take detect scroll");
 
         assertNotNull(hero.getBackpack().findItem("detect scroll"));
@@ -38,7 +40,7 @@ class ItemCommandsTest {
 
     // The thug guards the key
     @Test
-    void cannotTakeAnythingNearALivingEnemy() {
+    public void cannotTakeAnythingNearALivingEnemy() {
         goTo("alley");
 
         run("take warehouse key");
@@ -49,7 +51,7 @@ class ItemCommandsTest {
 
     // The scroll can be used only once
     @Test
-    void usingAScrollTeachesTheSpellAndConsumesIt() {
+    public void usingAScrollTeachesTheSpellAndConsumesIt() {
         run("take detect scroll");
         run("use detect scroll");
 
@@ -59,7 +61,7 @@ class ItemCommandsTest {
 
     // Mana is already full, so the potion is not wasted
     @Test
-    void uselessPotionIsKept() {
+    public void uselessPotionIsKept() {
         goTo("bar");
         run("take mana potion");
 
@@ -71,7 +73,7 @@ class ItemCommandsTest {
 
     // 10 mana left plus 30 from the potion
     @Test
-    void usefulPotionRestoresAndIsConsumed() {
+    public void usefulPotionRestoresAndIsConsumed() {
         goTo("bar");
         run("take mana potion");
         hero.useMana(40);
@@ -84,7 +86,7 @@ class ItemCommandsTest {
 
     // The item goes to the current location
     @Test
-    void dropPutsTheItemOnTheFloor() {
+    public void dropPutsTheItemOnTheFloor() {
         run("take detect scroll");
         goTo("street");
 
@@ -96,10 +98,11 @@ class ItemCommandsTest {
 
     // No item name, or an item that is not there
     @Test
-    void missingItemsMakeTheCommandFail() {
-        for (String input : new String[] {"take", "take gold", "use", "use gold", "drop", "drop gold"}) {
+    public void missingItemsMakeTheCommandFail() {
+        String[] inputs = {"take", "take gold", "use", "use gold", "drop", "drop gold"};
+        for (String input : inputs) {
             run(input);
-            assertTrue(game.hasActionFailed(), input);
+            assertTrue(input, game.hasActionFailed());
         }
     }
 }

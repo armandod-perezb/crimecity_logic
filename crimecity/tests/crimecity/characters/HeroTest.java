@@ -2,26 +2,26 @@ package crimecity.characters;
 
 import crimecity.spell.AttackSpell;
 import crimecity.world.Location;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // Mana, spells and movement of the hero
-class HeroTest {
+public class HeroTest {
 
     private Location home;
     private Hero hero;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         home = new Location("home");
         hero = new Hero("Agent", home);
     }
 
     // All the mana can be used, but not more
     @Test
-    void usesManaOnlyWhenThereIsEnough() {
+    public void usesManaOnlyWhenThereIsEnough() {
         assertTrue(hero.useMana(50));
         assertFalse(hero.useMana(1));
         assertEquals(0, hero.getMana());
@@ -29,14 +29,14 @@ class HeroTest {
 
     // A negative cost must not give mana
     @Test
-    void refusesNegativeManaUse() {
+    public void refusesNegativeManaUse() {
         assertFalse(hero.useMana(-5));
         assertEquals(50, hero.getMana());
     }
 
     // Mana stays between its current value and the maximum
     @Test
-    void restoredManaIsCappedAndNegativeAmountIgnored() {
+    public void restoredManaIsCappedAndNegativeAmountIgnored() {
         hero.useMana(10);
         hero.restoreMana(-5);
         assertEquals(40, hero.getMana());
@@ -47,7 +47,7 @@ class HeroTest {
 
     // Duplicates and null are ignored
     @Test
-    void learnsASpellOnlyOnce() {
+    public void learnsASpellOnlyOnce() {
         hero.learnSpell(new AttackSpell());
         hero.learnSpell(new AttackSpell());
         hero.learnSpell(null);
@@ -58,7 +58,7 @@ class HeroTest {
 
     // Needed to go back when an enemy blocks the way
     @Test
-    void remembersThePreviousLocation() {
+    public void remembersThePreviousLocation() {
         assertNull(hero.getPreviousLocation());
 
         hero.setCurrentLocation(new Location("street"));

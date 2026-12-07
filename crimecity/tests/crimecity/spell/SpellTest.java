@@ -3,24 +3,24 @@ package crimecity.spell;
 import crimecity.characters.Enemy;
 import crimecity.game.Game;
 import crimecity.world.Location;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // Effect of each spell
-class SpellTest {
+public class SpellTest {
 
     private Game game;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         game = new Game();
     }
 
     // The Attack spell removes 25 health points
     @Test
-    void attackSpellDamagesTheTarget() {
+    public void attackSpellDamagesTheTarget() {
         Enemy enemy = new Enemy("Dummy", 100, 0, new Location("room"));
 
         new AttackSpell().cast(game, enemy);
@@ -30,7 +30,7 @@ class SpellTest {
 
     // Only 10 points are missing, so the message says 10
     @Test
-    void healingSpellReportsWhatWasReallyRecovered() {
+    public void healingSpellReportsWhatWasReallyRecovered() {
         game.getHero().takeDamage(10);
 
         String message = new HealingSpell().cast(game, game.getHero());
@@ -40,15 +40,16 @@ class SpellTest {
     }
 
     // A null target must not crash the game
+    // (if one of these lines throws an exception, the test fails)
     @Test
-    void spellsHandleAMissingTarget() {
-        assertDoesNotThrow(() -> new AttackSpell().cast(game, null));
-        assertDoesNotThrow(() -> new HealingSpell().cast(game, null));
+    public void spellsHandleAMissingTarget() {
+        new AttackSpell().cast(game, null);
+        new HealingSpell().cast(game, null);
     }
 
     // ATTACK is removed while the hero is stunned
     @Test
-    void stunSpellStunsTheHero() {
+    public void stunSpellStunsTheHero() {
         new StunSpell().cast(game, game.getHero());
 
         assertTrue(game.isStunned());
@@ -57,7 +58,7 @@ class SpellTest {
 
     // The note appears and the guard is sensed
     @Test
-    void detectSpellRevealsHiddenItems() {
+    public void detectSpellRevealsHiddenItems() {
         Location warehouse = game.getWorld().getLocation("warehouse");
         game.getHero().setCurrentLocation(warehouse);
         assertNull(warehouse.findItem("secret note"));

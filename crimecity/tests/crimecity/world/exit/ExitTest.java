@@ -3,38 +3,38 @@ package crimecity.world.exit;
 import crimecity.characters.Hero;
 import crimecity.item.Key;
 import crimecity.world.Location;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.Before;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // Conditions to go through each type of exit
-class ExitTest {
+public class ExitTest {
 
     private Location target;
     private Hero hero;
 
-    @BeforeEach
-    void setUp() {
+    @Before
+    public void setUp() {
         target = new Location("target");
         hero = new Hero("Agent", new Location("start"));
     }
 
     // An exit to nowhere is rejected
-    @Test
-    void anExitNeedsATarget() {
-        assertThrows(IllegalArgumentException.class, () -> new OpenExit(null));
+    @Test(expected = IllegalArgumentException.class)
+    public void anExitNeedsATarget() {
+        new OpenExit(null);
     }
 
     // No key or code needed
     @Test
-    void openExitCanAlwaysBeUsed() {
+    public void openExitCanAlwaysBeUsed() {
         assertTrue(new OpenExit(target).canUse(hero, null));
     }
 
     // Right code, wrong code and no code
     @Test
-    void codeExitNeedsTheExactCode() {
+    public void codeExitNeedsTheExactCode() {
         CodeExit exit = new CodeExit(target, "1347");
 
         assertTrue(exit.canUse(hero, "1347"));
@@ -44,7 +44,7 @@ class ExitTest {
 
     // No key, wrong key, right key and no hero
     @Test
-    void lockedExitNeedsTheMatchingKey() {
+    public void lockedExitNeedsTheMatchingKey() {
         LockedExit exit = new LockedExit(target, "warehouse");
         assertFalse(exit.canUse(hero, null));
 

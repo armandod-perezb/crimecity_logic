@@ -1,25 +1,26 @@
 package crimecity.item;
 
-import org.junit.jupiter.api.Test;
+import org.junit.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.Assert.*;
 
 // Limits of the backpack: number of items and volume
-class BackpackTest {
+public class BackpackTest {
 
+    // Creates a simple item to put in the backpack
     private static Item note(String name, int volume) {
         return new Note(name, "A note.", volume);
     }
 
     // A backpack without space cannot be created
-    @Test
-    void volumeMustBePositive() {
-        assertThrows(IllegalArgumentException.class, () -> new Backpack(0));
+    @Test(expected = IllegalArgumentException.class)
+    public void volumeMustBePositive() {
+        new Backpack(0);
     }
 
     // The sixth item is refused
     @Test
-    void holdsAtMostFiveItems() {
+    public void holdsAtMostFiveItems() {
         Backpack backpack = new Backpack(15);
         for (int i = 0; i < 5; i++) {
             assertTrue(backpack.addItem(note("note " + i, 1)));
@@ -31,7 +32,7 @@ class BackpackTest {
 
     // Boundary case of the volume
     @Test
-    void acceptsExactlyTheMaximumVolumeButNotMore() {
+    public void acceptsExactlyTheMaximumVolumeButNotMore() {
         Backpack backpack = new Backpack(3);
 
         assertTrue(backpack.addItem(note("big", 3)));
@@ -41,7 +42,7 @@ class BackpackTest {
 
     // Invalid items are not stored
     @Test
-    void refusesNullAndOtherBackpacks() {
+    public void refusesNullAndOtherBackpacks() {
         Backpack backpack = new Backpack(15);
 
         assertFalse(backpack.addItem(null));
@@ -51,7 +52,7 @@ class BackpackTest {
 
     // Search by name, with unknown and null names
     @Test
-    void findsAnItemIgnoringCase() {
+    public void findsAnItemIgnoringCase() {
         Backpack backpack = new Backpack(15);
         Item item = note("Secret Note", 1);
         backpack.addItem(item);
