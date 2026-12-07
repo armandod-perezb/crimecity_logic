@@ -25,6 +25,18 @@ Compile and start the game:
 javac -d bin -sourcepath src src/crimecity/Main.java
 java -cp bin crimecity.Main
 
+## Tests
+
+The tests are in `crimecity/tests` and use JUnit 5. Download [junit-platform-console-standalone-1.11.4.jar](https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/junit-platform-console-standalone-1.11.4.jar) into a `crimecity/lib` folder.
+
+Then, from the `crimecity` folder (Git Bash, Linux or macOS):
+
+javac -d bin/tests -cp lib/junit-platform-console-standalone-1.11.4.jar $(find src tests -name "*.java")
+java -jar lib/junit-platform-console-standalone-1.11.4.jar execute -cp bin/tests --scan-classpath
+
+- Unit tests: characters, items, spells, exits and commands.
+- Scenario tests (`ScenarioTest`): complete games, from typed commands to printed text.
+
 ## How to play
 
 Type a command after the `>` sign and press Enter. Commands work in upper or lower case.
