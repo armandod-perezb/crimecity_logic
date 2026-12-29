@@ -12,34 +12,30 @@ You have until 6 a.m. to find her. Every action takes time, so choose your moves
 
 ## Installation
 
-You need Git and a Java Development Kit (JDK), version 17 or later. To check your Java version:
+You need Git, a Java Development Kit (JDK), version 17 or later, and Apache Maven. To check your versions:
 
-javac -version
+```
+mvn -version
+```
 
-Download the project, extract it if necessary and go to the game folder:
-
-cd projet-poo/crimecity
+Download the project, extract it if necessary and go to the project folder (the one with `pom.xml`).
 
 Compile and start the game:
 
-javac -d bin -sourcepath src src/crimecity/Main.java
-java -cp bin crimecity.Main
+```
+mvn package
+java -jar target/crimecity-1.0-SNAPSHOT.jar
+```
 
 ## Tests
 
-The tests are in crimecity/tests  and use JUnit 4. Download these two files into a crimecity/lib folder:
+The tests are in `src/test/java` and use JUnit 4, which Maven downloads automatically. To run them:
 
-- [junit-4.13.2.jar](https://repo1.maven.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar)
-- [hamcrest-core-1.3.jar](https://repo1.maven.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar)
+```
+mvn test
+```
 
-Then, from the crimecity folder (Linux, macOS or WSL):
-
-javac -d bin/tests -cp "lib/junit-4.13.2.jar:lib/hamcrest-core-1.3.jar" $(find src tests -name "*.java")
-java -cp "bin/tests:lib/junit-4.13.2.jar:lib/hamcrest-core-1.3.jar" org.junit.runner.JUnitCore crimecity.CrimeCityTestSuite
-
-On Windows (Git Bash), replace the : between the paths with ;.
-
-`CrimeCityTestSuite` runs all the tests at once:
+They include:
 
 - Unit tests: characters, items, spells, exits and the command manager.
 - Integration tests: the GO, TAKE, USE, DROP, ATTACK and CAST commands.
