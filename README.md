@@ -2,6 +2,8 @@
 
 A text adventure game in Java, made for the POO & IHM 1 project.
 
+This repository contains only the game logic. The user interface is kept separate: it sends the player's commands to the logic and displays the text it gets back.
+
 ## The story
 
 It is midnight in Crime City. You are a police officer, and in this city some people have magic powers.
@@ -20,11 +22,10 @@ mvn -version
 
 Download the project, extract it if necessary and go to the project folder (the one with `pom.xml`).
 
-Compile and start the game:
+Compile and package the game logic:
 
 ```
 mvn package
-java -jar target/crimecity-1.0-SNAPSHOT.jar
 ```
 
 ## Tests
@@ -39,19 +40,30 @@ They include:
 
 - Unit tests: characters, items, spells, exits and the command manager.
 - Integration tests: the GO, TAKE, USE, DROP, ATTACK and CAST commands.
-- Scenario tests (ScenarioTest): complete games, from typed commands to printed text.
+- Scenario tests (ScenarioTest): complete games, from commands passed to `processTurn` to the returned text.
 
 ## How to play
 
-Type a command after the '>' sign and press Enter. Commands work in upper or lower case.
+The logic is used through the `Game` class (`crimecity.game`):
+
+- `getIntro()` returns the introduction and the description of the starting place.
+- `processTurn(input)` plays one command and returns the text to display. Once the game is over, it only returns `Game is already over`.
+
+```java
+Game game = new Game();
+System.out.println(game.getIntro());
+System.out.println(game.processTurn("take detect scroll"));
+```
+
+Commands work in upper or lower case.
 
 Each place shows its description, its items, its characters and its exits. Use the name of an exit to move, and the full name of an item or a character to interact with it:
 
-> take detect scroll
-You picked up detect scroll.
-> use detect scroll
-You learned a new spell!
-> go street
+```
+take detect scroll
+use detect scroll
+go street
+```
 
 Some tips:
 

@@ -129,6 +129,10 @@ public class Game {
         return this.stunTurns > 0;
     }
 
+    public GameState getState(){
+        return this.state;
+    }
+
     // Living enemies here hit the hero while they cannot fight back
     private String enemiesAttack() {
         String message = "";
