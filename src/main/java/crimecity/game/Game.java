@@ -63,15 +63,16 @@ public class Game {
     }
 
     // Ends the game with a victory (called when the sister is rescued)
-    public void win() {
-        System.out.println();
-        System.out.println("The sorcerer falls to the ground. You untie your sister.");
-        System.out.println("You call your colleagues for backup.");
-        System.out.println("Together, you run down the tower and out of the warehouse...");
-        System.out.println("WEE-OOO WEE-OOO! Police cars and ambulances arrive, lights flashing.");
-        System.out.println("Your colleagues arrest the sorcerer. Your sister is safe.");
-        System.out.println("You rescued your sister before sunrise. Well done!");
+    public String win() {
+        String message="\n";
+        message+="The sorcerer falls to the ground. You untie your sister.\n";
+        message+="You call your colleagues for backup.\n";
+        message+="Together, you run down the tower and out of the warehouse...\n";
+        message+="WEE-OOO WEE-OOO! Police cars and ambulances arrive, lights flashing.\n";
+        message+="Your colleagues arrest the sorcerer. Your sister is safe.\n";
+        message+="You rescued your sister before sunrise. Well done!";
         this.state = GameState.WON;
+        return message;
     }
 
     public Hero getHero() {
@@ -129,75 +130,77 @@ public class Game {
     }
 
     // Living enemies here hit the hero while they cannot fight back
-    private void enemiesAttack() {
+    private String enemiesAttack() {
+        String message = "";
         for (GameCharacter character : this.hero.getCurrentLocation().getCharacters()) {
             if (character instanceof Enemy && character.isAlive() && this.hero.isAlive()) {
                 Enemy enemy = (Enemy) character;
                 enemy.attack(this.hero);
-                System.out.println(enemy.getName() + " attacks you while you are stunned! Your health: "
-                        + this.hero.getHealth());
+                message += "\n" + enemy.getName() + " attacks you while you are stunned! Your health: "
+                        + this.hero.getHealth();
             }
         }
+        return message;
     }
 
     // Plays one stunned turn and gives ATTACK back after the last one
-    private void updateStun() {
-        enemiesAttack();
+    private String updateStun() {
+        String message = enemiesAttack();
         this.stunTurns = this.stunTurns - 1;
         if (this.stunTurns == 0) {
             this.commandManager.register("ATTACK", new AttackCommand());
-            System.out.println("You are no longer stunned. You can attack again.");
+            message += "\nYou are no longer stunned. You can attack again.";
         }
+        return message;
     }
 
-    // Main game loop: reads the player's commands until the game ends
-    public void start() {
-        Scanner scanner = new Scanner(System.in);
+    // Intro of the game
+    public String getIntro(){
+        String message = "The phone rings in the middle of the night...\n";
+        message+="Your sister has been kidnapped. Find her before sunrise!\n";
+        message+=this.hero.getCurrentLocation().getFullDescription();
+        return message;
+    }
 
-        System.out.println("The phone rings in the middle of the night...");
-        System.out.println("Your sister has been kidnapped. Find her before sunrise!");
-        System.out.println(this.hero.getCurrentLocation().getFullDescription());
+    public String processTurn(String input){
+        if(this.state != GameState.RUNNING){
+            return "Game is already over";
+        }
+ 
+        // Checked before the command, so the turn that stuns is not counted
+        boolean wasStunned = isStunned();
 
-        while (this.state == GameState.RUNNING) {
-            System.out.print("> ");
-            // The input can be closed (Ctrl+Z or Ctrl+D): we quit the game
-            if (!scanner.hasNextLine()) {
-                quit();
-                break;
-            }
-            String input = scanner.nextLine();
+        String result = this.commandManager.execute(input, this);
 
-            // Checked before the command, so the turn that stuns is not counted
-            boolean wasStunned = isStunned();
-
-            String result = this.commandManager.execute(input, this);
-            System.out.println(result);
-
-            // Empty lines do not count as a turn
-            if (wasStunned && this.state == GameState.RUNNING && !input.trim().isEmpty()) {
-                updateStun();
-            }
-
-            checkGameState();
+        // Empty lines do not count as a turn
+        if (wasStunned && this.state == GameState.RUNNING && !input.trim().isEmpty()) {
+            result += updateStun();
         }
 
-        System.out.println("End of the game.");
-        scanner.close();
+        result+=checkGameState();
+
+        return result;
+        
     }
 
     // Checks after each command if the game is won or lost
-    private void checkGameState() {
+    private String checkGameState() {
+        String message="";
+        // A game already over by QUIT cannot be won or lost
+        if (this.state == GameState.RUNNING) {
+            if (!this.hero.isAlive()) {
+                message += "\nYou have no health left...";
+                this.state = GameState.LOST;
+            } else if (this.world.isSisterRescued(this.hero)) {
+                message += win();
+            } else if (isSunrise()) {
+                message += "\nThe sun is rising... The sorcerer has left with your sister.";
+                this.state = GameState.LOST;
+            }
+        }
         if (this.state != GameState.RUNNING) {
-            return;
+            message += "\nGame is ended";
         }
-        if (!this.hero.isAlive()) {
-            System.out.println("You have no health left...");
-            this.state = GameState.LOST;
-        } else if (this.world.isSisterRescued(this.hero)) {
-            win();
-        } else if (isSunrise()) {
-            System.out.println("The sun is rising... The sorcerer has left with your sister.");
-            this.state = GameState.LOST;
-        }
+        return message;
     }
 }
